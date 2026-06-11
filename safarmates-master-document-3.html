@@ -1,0 +1,2002 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SafarMates — الوثيقة الرئيسية الشاملة</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700;800;900&family=Amiri:wght@400;700&family=Playfair+Display:ital,wght@0,700;0,900;1,700&display=swap" rel="stylesheet">
+<style>
+:root {
+  --blue:#1B4F8A; --blue-deep:#0d2744; --blue-mid:#163d6e; --blue-light:#2a6ab5;
+  --gold:#F4A825; --gold-light:#f8c55a; --gold-pale:#fdf3dc; --gold-deep:#c47f0a;
+  --white:#FAFAF8; --cream:#F5F0E8; --surface:#ffffff;
+  --text:#1a1a2e; --muted:#5a6070; --border:rgba(27,79,138,0.11);
+  --green:#1a7a4a; --green-pale:#e8f5ee;
+  --red:#c0392b; --red-pale:#fdecea;
+}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Tajawal',sans-serif;background:var(--white);color:var(--text);overflow-x:hidden;}
+
+/* ── SIDEBAR NAV ── */
+.sidebar{
+  position:fixed;top:0;right:0;width:260px;height:100vh;
+  background:var(--blue-deep);z-index:200;
+  overflow-y:auto;padding:28px 0 40px;
+  transition:transform 0.35s cubic-bezier(.4,0,.2,1);
+  box-shadow:-4px 0 24px rgba(0,0,0,0.35);
+}
+.sidebar-logo{padding:0 24px 28px;border-bottom:1px solid rgba(255,255,255,0.08);margin-bottom:16px;}
+.sidebar-logo-text{font-family:'Playfair Display',serif;font-size:22px;font-weight:900;color:white;}
+.sidebar-logo-text span{color:var(--gold);}
+.sidebar-logo-sub{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:2px;margin-top:4px;}
+.sidebar-group{margin-bottom:8px;}
+.sidebar-group-label{font-size:9px;font-weight:700;color:rgba(255,255,255,0.25);letter-spacing:3px;text-transform:uppercase;padding:8px 24px 4px;}
+.sidebar-link{display:flex;align-items:center;gap:10px;padding:10px 24px;font-size:13px;font-weight:500;color:rgba(255,255,255,0.6);text-decoration:none;transition:all 0.2s;cursor:pointer;border-right:3px solid transparent;}
+.sidebar-link:hover,.sidebar-link.active{color:white;background:rgba(244,168,37,0.1);border-right-color:var(--gold);}
+.sidebar-link .icon{font-size:15px;width:20px;text-align:center;flex-shrink:0;}
+
+/* ── HAMBURGER ── */
+.hamburger{position:fixed;top:20px;right:20px;z-index:300;background:var(--blue-deep);color:white;border:none;width:44px;height:44px;border-radius:12px;font-size:18px;cursor:pointer;display:none;align-items:center;justify-content:center;box-shadow:0 4px 16px rgba(0,0,0,0.3);}
+.overlay{position:fixed;inset:0;background:rgba(0,0,0,0.5);z-index:190;display:none;}
+
+/* ── MAIN CONTENT ── */
+.main{margin-right:260px;min-height:100vh;}
+
+/* ── HERO ── */
+.hero{
+  background:var(--blue-deep);min-height:100vh;
+  display:flex;flex-direction:column;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;padding:60px 40px;text-align:center;
+}
+.hero-bg{
+  position:absolute;inset:0;
+  background:
+    radial-gradient(ellipse 100% 70% at 50% -10%,rgba(244,168,37,0.2) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 80% at 100% 100%,rgba(42,106,181,0.2) 0%,transparent 50%),
+    radial-gradient(ellipse 50% 60% at 0% 80%,rgba(244,168,37,0.08) 0%,transparent 50%);
+}
+.hero-grid{
+  position:absolute;inset:0;
+  background-image:linear-gradient(rgba(255,255,255,0.02) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,0.02) 1px,transparent 1px);
+  background-size:60px 60px;
+}
+.hero-content{position:relative;z-index:2;max-width:820px;}
+.hero-eyebrow{display:inline-flex;align-items:center;gap:8px;border:1px solid rgba(244,168,37,0.35);color:var(--gold);padding:7px 22px;border-radius:100px;font-size:11px;letter-spacing:3px;text-transform:uppercase;margin-bottom:36px;background:rgba(244,168,37,0.05);}
+.hero-name{font-family:'Playfair Display',serif;font-size:clamp(60px,12vw,120px);font-weight:900;color:white;line-height:0.9;letter-spacing:-3px;margin-bottom:12px;}
+.hero-name span{color:var(--gold);}
+.hero-tagline-ar{font-family:'Amiri',serif;font-size:clamp(20px,3.5vw,32px);color:rgba(255,255,255,0.65);margin-bottom:6px;}
+.hero-tagline-en{font-size:14px;color:rgba(255,255,255,0.3);letter-spacing:4px;text-transform:uppercase;margin-bottom:52px;}
+.hero-pills{display:flex;flex-wrap:wrap;gap:10px;justify-content:center;margin-bottom:48px;}
+.hero-pill{padding:10px 22px;border-radius:100px;font-size:13px;font-weight:600;cursor:pointer;text-decoration:none;transition:all 0.3s;border:1px solid transparent;}
+.hero-pill.p{background:var(--gold);color:var(--blue-deep);}
+.hero-pill.s{background:rgba(255,255,255,0.07);color:rgba(255,255,255,0.8);border-color:rgba(255,255,255,0.12);}
+.hero-pill:hover{transform:translateY(-3px);box-shadow:0 12px 28px rgba(0,0,0,0.35);}
+.hero-stats{display:flex;gap:48px;justify-content:center;}
+.hero-stat-num{font-family:'Playfair Display',serif;font-size:36px;font-weight:700;color:var(--gold);}
+.hero-stat-lbl{font-size:11px;color:rgba(255,255,255,0.35);letter-spacing:1px;margin-top:2px;}
+
+/* ── SECTIONS ── */
+.section{max-width:860px;margin:0 auto;padding:80px 32px;}
+.section-full{padding:80px 32px;}
+.section-inner{max-width:860px;margin:0 auto;}
+
+.eyebrow{display:inline-flex;align-items:center;gap:8px;background:var(--gold-pale);color:var(--gold-deep);padding:5px 16px;border-radius:100px;font-size:10px;font-weight:700;letter-spacing:2.5px;text-transform:uppercase;margin-bottom:18px;border:1px solid rgba(244,168,37,0.22);}
+.section-title{font-family:'Amiri',serif;font-size:clamp(28px,5vw,52px);font-weight:700;color:var(--blue-deep);line-height:1.15;margin-bottom:14px;}
+.section-lead{font-size:16px;color:var(--muted);line-height:1.85;max-width:660px;border-right:3px solid var(--gold);padding-right:18px;margin-bottom:52px;}
+
+/* ── DIVIDER ── */
+.divider{border:none;height:1px;background:linear-gradient(to left,transparent,var(--border) 20%,var(--border) 80%,transparent);margin:0;}
+.dark-divider{background:var(--blue-deep);}
+
+/* ── H3 SEPARATOR ── */
+.h3sep{display:flex;align-items:center;gap:14px;margin:48px 0 24px;}
+.h3sep h3{font-size:16px;font-weight:800;color:var(--blue-deep);white-space:nowrap;}
+.h3sep::after{content:'';flex:1;height:1px;background:var(--border);}
+
+/* ── CARDS ── */
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin:24px 0;}
+.grid3{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:24px 0;}
+.grid4{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin:24px 0;}
+.card{background:var(--surface);border-radius:16px;padding:26px;border:1px solid var(--border);transition:all 0.3s;position:relative;overflow:hidden;}
+.card::after{content:'';position:absolute;top:0;right:0;width:48px;height:48px;border-radius:0 16px 0 48px;background:var(--gold-pale);transition:all 0.3s;}
+.card:hover{transform:translateY(-5px);box-shadow:0 20px 48px rgba(27,79,138,0.11);border-color:rgba(27,79,138,0.25);}
+.card:hover::after{width:64px;height:64px;}
+.card-icon{font-size:26px;margin-bottom:12px;display:block;position:relative;z-index:1;}
+.card-title{font-size:14px;font-weight:800;color:var(--blue-deep);margin-bottom:8px;}
+.card-text{font-size:13px;color:var(--muted);line-height:1.75;}
+
+/* ── TABLE ── */
+.tbl{width:100%;border-collapse:collapse;margin:20px 0;border-radius:14px;overflow:hidden;box-shadow:0 2px 16px rgba(27,79,138,0.07);}
+.tbl th{background:var(--blue);color:white;padding:13px 16px;font-size:12px;font-weight:700;text-align:right;}
+.tbl td{padding:13px 16px;font-size:13px;border-bottom:1px solid var(--border);color:var(--text);line-height:1.6;}
+.tbl tr:last-child td{border-bottom:none;}
+.tbl tr:nth-child(even) td{background:var(--cream);}
+.tbl tr:hover td{background:var(--gold-pale);}
+
+/* ── QUOTE ── */
+.blockquote{background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));color:white;border-radius:20px;padding:44px 40px;margin:36px 0;position:relative;overflow:hidden;}
+.blockquote::before{content:'"';position:absolute;top:-20px;right:20px;font-size:160px;color:rgba(244,168,37,0.12);font-family:'Amiri',serif;line-height:1;}
+.blockquote p{font-family:'Amiri',serif;font-size:clamp(18px,2.8vw,26px);line-height:1.65;position:relative;z-index:1;}
+.blockquote cite{display:block;margin-top:14px;font-size:12px;color:var(--gold-light);font-style:normal;letter-spacing:2px;}
+
+/* ── HIGHLIGHT ── */
+.hl{background:linear-gradient(135deg,var(--gold-pale),#fffaee);border:1px solid rgba(244,168,37,0.28);border-radius:16px;padding:24px 28px;margin:20px 0;}
+.hl p{font-size:14px;line-height:1.9;color:var(--text);}
+.hl strong{color:var(--blue-deep);}
+.hl-green{background:var(--green-pale);border-color:rgba(26,122,74,0.2);}
+.hl-blue{background:rgba(27,79,138,0.05);border-color:rgba(27,79,138,0.15);}
+
+/* ── RANK CARDS ── */
+.rank-row{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin:28px 0;}
+.rank{border-radius:20px;padding:30px 22px;text-align:center;transition:transform 0.3s;}
+.rank:hover{transform:translateY(-6px);}
+.rank.silver{background:linear-gradient(135deg,#eef2f7,#dce6f0);border:2px solid #b5c9de;}
+.rank.gold{background:linear-gradient(135deg,var(--gold-pale),#f6dea0);border:2px solid var(--gold);}
+.rank.diamond{background:linear-gradient(135deg,var(--blue-deep),var(--blue-mid));border:2px solid rgba(120,172,220,0.5);}
+.rank-icon{font-size:44px;margin-bottom:10px;display:block;}
+.rank-name{font-size:18px;font-weight:800;margin-bottom:4px;}
+.rank-ar{font-family:'Amiri',serif;font-size:14px;opacity:0.65;margin-bottom:14px;}
+.rank-desc{font-size:12px;line-height:1.75;opacity:0.8;}
+.rank.silver .rank-name{color:#3d5a7a;}
+.rank.gold .rank-name{color:#7a5500;}
+.rank.diamond .rank-name,.rank.diamond .rank-desc{color:rgba(255,255,255,0.9);}
+.rank.diamond .rank-ar{color:rgba(255,255,255,0.5);}
+
+/* ── TIMELINE ── */
+.timeline{position:relative;padding-right:36px;margin:28px 0;}
+.timeline::before{content:'';position:absolute;right:10px;top:8px;bottom:8px;width:2px;background:linear-gradient(to bottom,var(--gold),var(--blue-light));}
+.tl-item{position:relative;padding:0 36px 32px 0;}
+.tl-dot{position:absolute;right:-8px;top:4px;width:18px;height:18px;border-radius:50%;background:var(--gold);border:3px solid white;box-shadow:0 0 0 3px rgba(244,168,37,0.3);}
+.tl-phase{font-size:10px;font-weight:700;color:var(--gold-deep);letter-spacing:2px;margin-bottom:5px;}
+.tl-title{font-size:15px;font-weight:800;color:var(--blue-deep);margin-bottom:6px;}
+.tl-text{font-size:13px;color:var(--muted);line-height:1.75;}
+
+/* ── GEO CARDS ── */
+.geo-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;}
+.geo{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:22px;transition:all 0.3s;position:relative;}
+.geo:hover{box-shadow:0 12px 32px rgba(27,79,138,0.1);transform:translateY(-3px);}
+.geo.priority{border-top:3px solid var(--gold);}
+.geo-badge{display:inline-block;background:var(--gold);color:var(--blue-deep);font-size:9px;font-weight:800;padding:2px 10px;border-radius:100px;margin-bottom:10px;letter-spacing:1px;}
+.geo-path{font-family:monospace;font-size:13px;color:var(--blue-light);background:var(--cream);padding:3px 10px;border-radius:6px;margin-bottom:10px;display:inline-block;}
+.geo-title{font-size:15px;font-weight:700;color:var(--blue-deep);margin-bottom:6px;}
+.geo-desc{font-size:12px;color:var(--muted);line-height:1.65;}
+
+/* ── LLC GRID ── */
+.llc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin:20px 0;}
+.llc-item{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px;}
+.llc-lbl{font-size:10px;font-weight:700;color:var(--gold-deep);letter-spacing:2px;text-transform:uppercase;margin-bottom:6px;}
+.llc-val{font-size:14px;font-weight:700;color:var(--blue-deep);margin-bottom:4px;}
+.llc-note{font-size:11px;color:var(--muted);}
+
+/* ── TOS ARTICLES ── */
+.tos-art{border:1px solid var(--border);border-radius:14px;margin:14px 0;overflow:hidden;}
+.tos-head{background:var(--blue);color:white;padding:14px 22px;font-size:13px;font-weight:700;display:flex;align-items:center;gap:10px;}
+.tos-body{padding:18px 22px;font-size:13px;line-height:1.9;color:var(--muted);}
+.tos-body strong{color:var(--blue-deep);}
+
+/* ── SOCIAL GRID ── */
+.social-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin:20px 0;}
+.soc{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:16px;display:flex;align-items:center;gap:12px;transition:all 0.3s;}
+.soc:hover{transform:translateY(-3px);box-shadow:0 10px 28px rgba(27,79,138,0.1);border-color:var(--blue-light);}
+.soc-ic{width:40px;height:40px;border-radius:10px;display:flex;align-items:center;justify-content:center;font-size:18px;flex-shrink:0;}
+.soc-name{font-size:11px;color:var(--muted);margin-bottom:2px;}
+.soc-handle{font-size:12px;font-weight:700;color:var(--blue-deep);direction:ltr;}
+
+/* ── AFFILIATE MODEL CARDS ── */
+.aff-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:24px;position:relative;overflow:hidden;transition:all 0.3s;}
+.aff-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(27,79,138,0.1);}
+.aff-accent{position:absolute;top:0;right:0;width:5px;height:100%;border-radius:0 16px 16px 0;}
+.aff-logo{font-size:28px;margin-bottom:12px;}
+.aff-name{font-size:15px;font-weight:800;color:var(--blue-deep);margin-bottom:6px;}
+.aff-lesson{font-size:12px;color:var(--muted);line-height:1.7;margin-bottom:14px;}
+.aff-tag{display:inline-block;font-size:10px;font-weight:700;padding:3px 10px;border-radius:100px;}
+.aff-tag.gold-tag{background:var(--gold-pale);color:var(--gold-deep);}
+.aff-tag.blue-tag{background:rgba(27,79,138,0.08);color:var(--blue);}
+.aff-tag.green-tag{background:var(--green-pale);color:var(--green);}
+
+/* ── SERVICES SECTION ── */
+.svc-dark{background:var(--blue-deep);}
+.svc-dark .section-title{color:white;}
+.svc-dark .section-lead{color:rgba(255,255,255,0.55);border-color:var(--gold);}
+.svc-dark .eyebrow{background:rgba(244,168,37,0.12);color:var(--gold);border-color:rgba(244,168,37,0.25);}
+.svc-dark .h3sep h3{color:rgba(255,255,255,0.8);}
+.svc-dark .h3sep::after{background:rgba(255,255,255,0.08);}
+
+.svc-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:16px;margin:24px 0;}
+.svc-card{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:26px;transition:all 0.3s;}
+.svc-card:hover{background:rgba(255,255,255,0.09);border-color:rgba(244,168,37,0.3);transform:translateY(-4px);}
+.svc-icon{font-size:30px;margin-bottom:14px;display:block;}
+.svc-title{font-size:14px;font-weight:700;color:white;margin-bottom:8px;}
+.svc-desc{font-size:12px;color:rgba(255,255,255,0.55);line-height:1.75;}
+.svc-inspired{font-size:10px;color:var(--gold);font-weight:700;margin-top:12px;letter-spacing:1px;}
+
+.content-type-grid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:14px;margin:24px 0;}
+.ct-card{background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:14px;padding:20px;text-align:center;transition:all 0.3s;}
+.ct-card:hover{background:rgba(255,255,255,0.08);transform:translateY(-3px);}
+.ct-emoji{font-size:28px;margin-bottom:8px;}
+.ct-title{font-size:13px;font-weight:700;color:white;margin-bottom:6px;}
+.ct-desc{font-size:11px;color:rgba(255,255,255,0.45);line-height:1.65;}
+
+/* ── PAYMENT ── */
+.pay-grid{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:20px 0;}
+.pay-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:26px;text-align:center;transition:all 0.3s;}
+.pay-card:hover{box-shadow:0 12px 32px rgba(27,79,138,0.1);transform:translateY(-3px);}
+.pay-logo{font-size:40px;margin-bottom:10px;}
+.pay-name{font-size:16px;font-weight:800;color:var(--blue-deep);margin-bottom:6px;}
+.pay-desc{font-size:12px;color:var(--muted);line-height:1.65;}
+.pay-tag{display:inline-block;margin-top:10px;background:var(--green-pale);color:var(--green);font-size:10px;font-weight:700;padding:3px 12px;border-radius:100px;}
+
+/* ── CHARTER ── */
+.charter-art{border-right:4px solid var(--gold);padding:22px 22px 22px 0;margin:24px 0;position:relative;}
+.charter-num{font-family:'Playfair Display',serif;font-size:56px;font-weight:900;color:rgba(27,79,138,0.06);position:absolute;top:8px;left:0;line-height:1;}
+.charter-title{font-size:16px;font-weight:800;color:var(--blue-deep);margin-bottom:8px;}
+.charter-text{font-size:14px;color:var(--muted);line-height:1.85;}
+
+/* ── WHITE PAPER ── */
+.wp-dark{background:var(--blue-deep);}
+.wp-block{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.09);border-radius:16px;padding:26px 30px;margin:16px 0;transition:all 0.3s;}
+.wp-block:hover{background:rgba(255,255,255,0.08);border-color:rgba(244,168,37,0.25);}
+.wp-block-title{font-size:15px;font-weight:700;color:var(--gold);margin-bottom:10px;display:flex;align-items:center;gap:10px;}
+.wp-block-text{font-size:13px;line-height:1.85;color:rgba(255,255,255,0.7);}
+.wp-dark .section-title{color:white;}
+.wp-dark .section-lead{color:rgba(255,255,255,0.5);border-color:var(--gold);}
+.wp-dark .eyebrow{background:rgba(244,168,37,0.12);color:var(--gold);border-color:rgba(244,168,37,0.2);}
+.wp-dark .h3sep h3{color:rgba(255,255,255,0.75);}
+.wp-dark .h3sep::after{background:rgba(255,255,255,0.07);}
+.wp-2col{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0;}
+
+/* ── BADGE ── */
+.badge{display:inline-flex;align-items:center;gap:5px;padding:3px 11px;border-radius:100px;font-size:10px;font-weight:700;}
+.badge-r{background:rgba(192,57,43,0.1);color:var(--red);}
+.badge-g{background:var(--green-pale);color:var(--green);}
+.badge-b{background:rgba(27,79,138,0.09);color:var(--blue);}
+.badge-y{background:var(--gold-pale);color:var(--gold-deep);}
+
+/* ── TRADEMARK ── */
+.tm-steps{counter-reset:step;display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:24px 0;}
+.tm-step{background:var(--surface);border:1px solid var(--border);border-radius:14px;padding:20px 20px 20px 58px;position:relative;}
+.tm-step::before{counter-increment:step;content:counter(step);position:absolute;right:18px;top:50%;transform:translateY(-50%);width:30px;height:30px;background:var(--blue);color:white;border-radius:8px;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:14px;}
+.tm-step-title{font-size:13px;font-weight:700;color:var(--blue-deep);margin-bottom:5px;}
+.tm-step-text{font-size:12px;color:var(--muted);line-height:1.65;}
+
+/* ── FOOTER ── */
+.footer{background:#060d14;color:rgba(255,255,255,0.35);text-align:center;padding:52px 24px;font-size:12px;line-height:2;}
+.footer strong{color:var(--gold);}
+.footer-logo{font-family:'Playfair Display',serif;font-size:28px;font-weight:900;color:white;margin-bottom:8px;}
+.footer-logo span{color:var(--gold);}
+
+/* ── RESPONSIVE ── */
+@media(max-width:900px){
+  .sidebar{transform:translateX(100%);}
+  .sidebar.open{transform:translateX(0);}
+  .main{margin-right:0;}
+  .hamburger{display:flex;}
+  .overlay.show{display:block;}
+  .grid2,.grid3,.grid4,.geo-grid,.llc-grid,.rank-row,.pay-grid,.wp-2col,.tm-steps,.content-type-grid{grid-template-columns:1fr;}
+  .hero-stats{gap:28px;}
+}
+@media(max-width:500px){
+  .social-grid{grid-template-columns:1fr 1fr;}
+  .svc-grid{grid-template-columns:1fr;}
+}
+</style>
+</head>
+<body>
+
+<!-- SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <div class="sidebar-logo-text">Safar<span>Mates</span></div>
+    <div class="sidebar-logo-sub">الوثيقة الرئيسية</div>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">الهوية</div>
+    <a href="#brand" class="sidebar-link"><span class="icon">📘</span>وثيقة الهوية</a>
+    <a href="#mission" class="sidebar-link"><span class="icon">🎯</span>الرسالة والرؤية</a>
+    <a href="#personality" class="sidebar-link"><span class="icon">🧠</span>شخصية العلامة</a>
+    <a href="#community" class="sidebar-link"><span class="icon">👥</span>هوية الماترز</a>
+    <a href="#geo" class="sidebar-link"><span class="icon">🗺️</span>الأقسام الجغرافية</a>
+    <a href="#competitors" class="sidebar-link"><span class="icon">🔍</span>تحليل المنافسين</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">النموذج التجاري</div>
+    <a href="#affiliate" class="sidebar-link"><span class="icon">💰</span>نماذج الـ Affiliate</a>
+    <a href="#services" class="sidebar-link"><span class="icon">⚙️</span>خدمات الموقع</a>
+    <a href="#business" class="sidebar-link"><span class="icon">📈</span>مراحل النمو</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">القانوني والتشغيلي</div>
+    <a href="#llc" class="sidebar-link"><span class="icon">⚖️</span>الهيكل القانوني</a>
+    <a href="#about" class="sidebar-link"><span class="icon">👋</span>من نحن</a>
+    <a href="#tos" class="sidebar-link"><span class="icon">📋</span>شروط الاستخدام</a>
+    <a href="#social" class="sidebar-link"><span class="icon">📱</span>منصات التواصل</a>
+    <a href="#payment" class="sidebar-link"><span class="icon">💳</span>الدفع</a>
+    <a href="#trademark" class="sidebar-link"><span class="icon">™️</span>العلامة التجارية</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">التوسع والنمو</div>
+    <a href="#safety" class="sidebar-link"><span class="icon">🛡️</span>مرافق الأمان الذكي</a>
+    <a href="#aicommand" class="sidebar-link"><span class="icon">🤖</span>AI Command Center</a>
+    <a href="#luxury" class="sidebar-link"><span class="icon">💎</span>التجارب الفاخرة</a>
+    <a href="#materkit" class="sidebar-link"><span class="icon">🎒</span>Mater Kit</a>
+    <a href="#appfeatures" class="sidebar-link"><span class="icon">📡</span>ميزات التطبيق</a>
+    <a href="#revenue" class="sidebar-link"><span class="icon">💰</span>طرق الربح الكاملة</a>
+    <a href="#payments" class="sidebar-link"><span class="icon">💳</span>المدفوعات الدولية</a>
+    <a href="#crypto" class="sidebar-link"><span class="icon">₿</span>العملات الرقمية</a>
+    <a href="#ops" class="sidebar-link"><span class="icon">🏗️</span>نظام التشغيل</a>
+    <a href="#dashboard" class="sidebar-link"><span class="icon">📊</span>غرفة القيادة</a>
+    <a href="#crisis" class="sidebar-link"><span class="icon">🚨</span>إدارة الأزمات</a>
+    <a href="#archive" class="sidebar-link"><span class="icon">🗂️</span>الأرشيف المالي</a>
+    <a href="#signature" class="sidebar-link"><span class="icon">✍️</span>المؤسس والتوقيع</a>
+  </div>
+  <div class="sidebar-group">
+    <div class="sidebar-group-label">المؤسس</div>
+    <a href="#charter" class="sidebar-link"><span class="icon">📜</span>ميثاق الماترز</a>
+    <a href="#whitepaper" class="sidebar-link"><span class="icon">📄</span>الورقة البيضاء</a>
+  </div>
+</nav>
+<button class="hamburger" id="hamburger">☰</button>
+<div class="overlay" id="overlay"></div>
+
+<!-- MAIN -->
+<div class="main">
+
+<!-- ══ HERO ══ -->
+<section class="hero" id="top">
+  <div class="hero-bg"></div>
+  <div class="hero-grid"></div>
+  <div class="hero-content">
+    <div class="hero-eyebrow">وثيقة المؤسس — الإصدار الثاني المحسّن</div>
+    <div class="hero-name">Safar<span>Mates</span></div>
+    <div class="hero-tagline-ar">رفاق كل رحلة</div>
+    <div class="hero-tagline-en">Your Journey, Our Expertise</div>
+    <div class="hero-pills">
+      <a href="#brand" class="hero-pill p">📘 الهوية</a>
+      <a href="#affiliate" class="hero-pill s">💰 Affiliate</a>
+      <a href="#services" class="hero-pill s">⚙️ الخدمات</a>
+      <a href="#charter" class="hero-pill s">📜 الميثاق</a>
+      <a href="#whitepaper" class="hero-pill s">📄 الورقة البيضاء</a>
+    </div>
+    <div class="hero-stats">
+      <div><div class="hero-stat-num">8</div><div class="hero-stat-lbl">قيم جوهرية</div></div>
+      <div><div class="hero-stat-num">14+</div><div class="hero-stat-lbl">منصة تواصل</div></div>
+      <div><div class="hero-stat-num">4</div><div class="hero-stat-lbl">أقسام جغرافية</div></div>
+      <div><div class="hero-stat-num">3</div><div class="hero-stat-lbl">وثائق تأسيسية</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══════════════════════════
+     DOC 1: BRAND IDENTITY
+══════════════════════════ -->
+<section id="brand" class="section">
+  <div class="eyebrow">📘 الوثيقة الأولى</div>
+  <h1 class="section-title">وثيقة الهوية الكاملة</h1>
+  <p class="section-lead">SafarMates ليس مجرد موقع سفر — إنه هوية رقمية للمسافر العربي. كل قرار في هذه الوثيقة التزام ثابت بمن نحن، ولماذا نوجد، ومن نخدم.</p>
+
+  <!-- MISSION / VISION -->
+  <div id="mission">
+    <div class="h3sep"><h3>الرسالة والرؤية والغرض</h3></div>
+    <div class="blockquote">
+      <p>نجعل كل رحلة أسهل وكل وجهة أقرب — لأن المسافر العربي يستحق رفيقاً يفهمه، لا مجرد محرك بحث يعطيه نتائج.</p>
+      <cite>— رسالة SafarMates</cite>
+    </div>
+    <div class="grid3">
+      <div class="card"><span class="card-icon">🎯</span><div class="card-title">الرسالة (Mission)</div><div class="card-text">دليلك الموثوق ثنائي اللغة للسفر — من أول فكرة الرحلة حتى لحظة العودة، لكل مسافر عربي في العالم.</div></div>
+      <div class="card"><span class="card-icon">🌍</span><div class="card-title">الرؤية (Vision)</div><div class="card-text">المرجع الأول عالمياً للمسافر العربي. نُحوّل السفر من حدث إلى هوية، ومن خدمة إلى انتماء.</div></div>
+      <div class="card"><span class="card-icon">⚡</span><div class="card-title">الغرض (Purpose)</div><div class="card-text">نؤمن أن كل مسافر — بغض النظر عن ميزانيته — يستحق أن يسافر بكرامة، بمعلومة دقيقة، وبمجتمع يحتضنه.</div></div>
+    </div>
+
+    <div class="h3sep"><h3>القيم الجوهرية الثماني</h3></div>
+    <div class="grid4">
+      <div class="card"><span class="card-icon">🛡️</span><div class="card-title">الموثوقية أولاً</div><div class="card-text">لا نوصي بشيء لم نتحقق منه. الثقة لا تُشترى — تُبنى بالسنين وتُفقد بلحظة.</div></div>
+      <div class="card"><span class="card-icon">💡</span><div class="card-title">الوضوح والبساطة</div><div class="card-text">نشرح المعقد بلغة بسيطة. المسافر يريد إجابة، لا محاضرة.</div></div>
+      <div class="card"><span class="card-icon">🕌</span><div class="card-title">احترام الهوية</div><div class="card-text">نفهم المسافر المسلم — احتياجاته الدينية والثقافية ليست استثناء، بل أساس.</div></div>
+      <div class="card"><span class="card-icon">🔧</span><div class="card-title">العمق العملي</div><div class="card-text">نصائح قابلة للتنفيذ. لا كلام فارغ، لا معلومات تعرفها من ويكيبيديا.</div></div>
+      <div class="card"><span class="card-icon">🪞</span><div class="card-title">الشفافية</div><div class="card-text">توصياتنا صادقة حتى حين تضر عمولتنا. نوضح علاقات Affiliate بشكل صريح.</div></div>
+      <div class="card"><span class="card-icon">⚖️</span><div class="card-title">العدالة المُصمَّمة</div><div class="card-text">الرتبة بالتجربة لا بالمال. هذا المبدأ غير قابل للتفاوض — أبداً.</div></div>
+      <div class="card"><span class="card-icon">🤝</span><div class="card-title">المجتمع أولاً</div><div class="card-text">الماترز ليسوا مستخدمين — هم الشركاء الحقيقيون في بناء SafarMates.</div></div>
+      <div class="card"><span class="card-icon">🌐</span><div class="card-title">الشمولية</div><div class="card-text">من المحيط إلى الخليج. المغربي والخليجي والمصري والجزائري — كلهم Mater.</div></div>
+    </div>
+
+    <div class="hl">
+      <p>🏆 <strong>المبدأ الذهبي الذي يميزنا عن كل منافس:</strong><br>الرتبة في SafarMates تُكتسب بعمق التجربة والعطاء للمجتمع — لا بحجم المحفظة. هذه الجملة وحدها تفتح قلوب ملايين المسافرين العرب ذوي الميزانيات المحدودة — وهم الأغلبية.</p>
+    </div>
+  </div>
+
+  <!-- PERSONALITY -->
+  <div id="personality">
+    <div class="h3sep"><h3>شخصية العلامة وأسلوب الصوت</h3></div>
+    <div class="grid2">
+      <div class="card"><span class="card-icon">✅</span><div class="card-title">SafarMates يشبه</div><div class="card-text">صديق سافر كل مكان ويحكيلك تجربته بصدق · يتكلم بثقة وبساطة · يعطيك رأيه المباشر · يفهم المسافر المسلم · يحكيلك ما لا تجده في Google · يعاملك كماتر خبير لا كسائح.</div></div>
+      <div class="card"><span class="card-icon">❌</span><div class="card-title">SafarMates لا يشبه</div><div class="card-text">روبوت يقرأ ويكيبيديا · يتكلم بتعقيد ورسمية جامدة · يعطيك كل شيء بدون توجيه · يتجاهل الأبعاد الدينية والثقافية · يبيع بدون أن يخدم · يعاملك كعميل لا كرفيق.</div></div>
+    </div>
+    <table class="tbl">
+      <tr><th>الموقف</th><th>الأسلوب</th><th>مثال حقيقي</th></tr>
+      <tr><td>مقالات معلوماتية</td><td>واضح، مباشر، موثوق</td><td>"جواز السفر الجزائري يدخل 54 دولة بدون فيزا — إليك القائمة كاملة"</td></tr>
+      <tr><td>نصائح السفر</td><td>ودود كصديق خبير</td><td>"خلك فاهم: الرياض ليلاً غير الرياض نهاراً — 6 أشياء لا أحد يخبرك بها"</td></tr>
+      <tr><td>تحذيرات ومخاطر</td><td>جدي لكن غير مُرعب</td><td>"هذه المنطقة تحتاج احتراساً — ليس خوفاً، بل وعياً كاملاً"</td></tr>
+      <tr><td>وجهات ترفيهية</td><td>متحمس ومحفز</td><td>"هذا المكان سيغير نظرتك للسفر تماماً — وأسعاره أرخص مما تتخيل"</td></tr>
+      <tr><td>حج وعمرة</td><td>روحاني، مُبجِّل، دقيق</td><td>"كل خطوة هنا لها معنى — نحن نرويها بالاحترام الذي تستحقه"</td></tr>
+    </table>
+  </div>
+
+  <!-- COMMUNITY -->
+  <div id="community">
+    <div class="h3sep"><h3>هوية المجتمع — نظام الماتر</h3></div>
+    <div class="hl">
+      <p><strong>الماتر / Mater</strong> — ليس مجرد اسم لمستخدم. هو هوية تُحمل في كل مطار وعند كل شرطة وفي كل مطعم. الماترز (Matrz) هم المجتمع — رفاق الطريق — الذين يصنعون SafarMates حياً ومتجدداً يومياً.</p>
+    </div>
+    <div class="rank-row">
+      <div class="rank silver"><span class="rank-icon">🥈</span><div class="rank-name">Mater Silver</div><div class="rank-ar">ماتر فضي</div><div class="rank-desc">ماتر بدأ رحلته. يكسب رتبته بأول مشاركة حقيقية وأول تقييم موثق في المجتمع.</div></div>
+      <div class="rank gold"><span class="rank-icon">🥇</span><div class="rank-name">Mater Gold</div><div class="rank-ar">ماتر ذهبي</div><div class="rank-desc">ماتر متمرس يُثري المجتمع بمحتوى حقيقي ويساعد الآخرين بتجربة موثقة في أماكن متعددة.</div></div>
+      <div class="rank diamond"><span class="rank-icon">💎</span><div class="rank-name">Mater Diamond</div><div class="rank-ar">ماتر الماس</div><div class="rank-desc">ماتر خبير يُعتمد. يُمثّل SafarMates في العالم الحقيقي. يُفتح له Expert Mater وتخفيضات حصرية.</div></div>
+    </div>
+    <div class="hl" style="border-color:var(--red);background:var(--red-pale);">
+      <p>🚫 <strong>قاعدة لا تُكسر أبداً:</strong> لا يمكن شراء رتبة أو تسريعها بالمال. الماتر الفقير المجتهد يتفوق على الثري الصامت. هذا المبدأ هو أهم ما يميز SafarMates — ولن يتغير تحت أي ظرف.</p>
+    </div>
+  </div>
+
+  <!-- GEO -->
+  <div id="geo">
+    <div class="h3sep"><h3>البنية الجغرافية للموقع</h3></div>
+    <div class="geo-grid">
+      <div class="geo priority"><div class="geo-badge">أولوية قصوى</div><div class="geo-path">safarmates.com/sa</div><div class="geo-title">🇸🇦 المملكة العربية السعودية</div><div class="geo-desc">السوق الأكبر والأعلى إنفاقاً. رياض، جدة، أبها، نيوم. بوابة ذهبية لـ Affiliate والمحتوى الموسّع.</div></div>
+      <div class="geo priority"><div class="geo-badge">أولوية قصوى</div><div class="geo-path">safarmates.com/umrah</div><div class="geo-title">🕌 الحج والعمرة</div><div class="geo-desc">الأعلى قيمة من حيث Affiliate عبر Bedinroom. دليل شامل للشعائر. محتوى روحاني لا يُنافَس.</div></div>
+      <div class="geo"><div class="geo-path">safarmates.com/gulf</div><div class="geo-title">🌍 منطقة الخليج</div><div class="geo-desc">إمارات، الكويت، قطر، البحرين، عُمان. جمهور متجانس عالي الإنفاق السياحي.</div></div>
+      <div class="geo"><div class="geo-path">safarmates.com/intl</div><div class="geo-title">✈️ وجهات دولية</div><div class="geo-desc">أوروبا، آسيا، أمريكا — بعيون المسافر العربي المسلم. أين تصلي، ماذا تأكل، كيف تحترم قيمك.</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ COMPETITORS ══ -->
+<section id="competitors" class="section">
+  <div class="eyebrow">🔍 تحليل المنافسين</div>
+  <h1 class="section-title">المشهد التنافسي</h1>
+  <p class="section-lead">دراسة معمّقة للمنافسين المباشرين وغير المباشرين — ما يفعلونه جيداً، وأين تكمن الفجوة التي يملأها SafarMates.</p>
+  <table class="tbl">
+    <tr><th>المنافس / المرجع</th><th>نقطة قوته</th><th>ثغرته الكبرى</th><th>SafarMates يتفوق بـ</th></tr>
+    <tr><td>saaih.com</td><td>محتوى عربي متنوع</td><td>لا هوية مجتمعية، تصميم قديم</td><td>مجتمع Matrz + تجربة عصرية</td></tr>
+    <tr><td>wejha.info</td><td>تركيز خليجي</td><td>محدود جغرافياً ومحتوياً</td><td>شمولية عربية + عمق المحتوى</td></tr>
+    <tr><td>TripAdvisor</td><td>قاعدة بيانات ضخمة</td><td>إنجليزي أساساً، لا يفهم المسلم</td><td>عربي أصيل + محتوى إسلامي متكامل</td></tr>
+    <tr><td>Booking.com</td><td>حجز فوري وموثوق</td><td>حجز فقط — لا محتوى ولا مجتمع</td><td>محتوى + مجتمع + حجز Affiliate</td></tr>
+    <tr><td>Wirecutter</td><td>منهجية اختبار، توصية واحدة واضحة</td><td>تقنية فقط، لا سفر</td><td>نفس المصداقية في نصائح السفر العربي</td></tr>
+    <tr><td>The Points Guy</td><td>عمولات عالية من بطاقات السفر</td><td>إنجليزي حصراً، لا يفهم الماترز</td><td>نفس النموذج + هوية عربية أصيلة</td></tr>
+    <tr><td>Nomadic Matt</td><td>محتوى سفر تعليمي يبيع بدون ضغط</td><td>غير مخصص للعرب</td><td>نفس الأسلوب + ثنائي اللغة + حج/عمرة</td></tr>
+    <tr><td>National Geographic</td><td>هوية مؤسسية قوية، قصص رائعة</td><td>لا خدمات، لا حجز، لا عربي</td><td>نفس القوة الهوياتية + خدمات عملية</td></tr>
+  </table>
+  <div class="hl-blue hl">
+    <p>💡 <strong>الدرس من Wirecutter:</strong> التوصية الواحدة الواضحة ("أفضل فندق في دبي لميزانية متوسطة = X") أقوى من عشرين خيار. SafarMates سيعتمد هذا النهج: "اختيار الماتر" في نهاية كل مقال مقارنة.<br><br>
+    💡 <strong>الدرس من The Points Guy:</strong> استهداف نية الشراء العالية — "أفضل فندق عمرة مكة 2026" أربح بعشرات الأضعاف من "معلومات عن مكة".</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ AFFILIATE MODELS ══ -->
+<section id="affiliate" class="section">
+  <div class="eyebrow">💰 النموذج التجاري</div>
+  <h1 class="section-title">استراتيجية Affiliate<br>مُستلهَمة من أنجح المواقع</h1>
+  <p class="section-lead">درسنا أنجح مواقع Affiliate في العالم وطبّقنا دروسها على السوق العربي. النتيجة: استراتيجية هجينة تجمع قوة Wirecutter مع جمهور The Points Guy مع عمق Nomadic Matt.</p>
+
+  <div class="h3sep"><h3>النماذج العالمية التي يتعلم منها SafarMates</h3></div>
+  <div class="grid3">
+    <div class="aff-card"><div class="aff-accent" style="background:#e63946;"></div><div class="aff-logo">📰</div><div class="aff-name">Wirecutter</div><div class="aff-lesson">منهجية الاختبار الفعلي + توصية واحدة واضحة + الشفافية في علاقات Affiliate = ثقة مطلقة.</div><div class="aff-tag gold-tag">✨ الدرس: "اختيار الماتر" في كل مقال</div></div>
+    <div class="aff-card"><div class="aff-accent" style="background:#2a9d8f;"></div><div class="aff-logo">✈️</div><div class="aff-name">The Points Guy</div><div class="aff-lesson">استهداف المسافر الذي يريد القيمة + عمولات عالية من الفنادق والبطاقات + محتوى تعليمي يبيع.</div><div class="aff-tag gold-tag">✨ الدرس: محتوى /umrah و/sa عمولاته الأعلى</div></div>
+    <div class="aff-card"><div class="aff-accent" style="background:#457b9d;"></div><div class="aff-logo">🌍</div><div class="aff-name">Nomadic Matt</div><div class="aff-lesson">المحتوى التعليمي يبيع دون أن يبدو إعلاناً. الصديق الخبير يُقنع أكثر من صفحة بيع مباشرة.</div><div class="aff-tag gold-tag">✨ الدرس: أسلوب "صديق خبير" في كل مقال</div></div>
+    <div class="aff-card"><div class="aff-accent" style="background:#f4a261;"></div><div class="aff-logo">💻</div><div class="aff-name">NerdWallet</div><div class="aff-lesson">أدوات مجانية (حاسبات، مقارنات) تجذب زيارات ذات نية شراء عالية وتُبقي المستخدم على الموقع.</div><div class="aff-tag blue-tag">🔮 مستقبلاً: حاسبة تكلفة العمرة</div></div>
+    <div class="aff-card"><div class="aff-accent" style="background:#6a4c93;"></div><div class="aff-logo">🖥️</div><div class="aff-name">PCPartPicker</div><div class="aff-lesson">أداة تفاعلية مجانية تجلب المستخدم لإتمام الشراء عبر الموقع. الأداة نفسها هي الـ Affiliate.</div><div class="aff-tag blue-tag">🔮 مستقبلاً: مخطط رحلة تفاعلي</div></div>
+    <div class="aff-card"><div class="aff-accent" style="background:#e76f51;"></div><div class="aff-logo">📊</div><div class="aff-name">Skyscanner</div><div class="aff-lesson">مقارنة الأسعار من أقوى نماذج Affiliate. المستخدم يأتي قاصداً للمقارنة — وهو في أعلى نية شراء.</div><div class="aff-tag blue-tag">🔮 مستقبلاً: مقارن فنادق مكة/المدينة</div></div>
+  </div>
+
+  <div class="h3sep"><h3>برامج Affiliate المستهدفة وعمولاتها</h3></div>
+  <table class="tbl">
+    <tr><th>البرنامج</th><th>التخصص</th><th>العمولة</th><th>طريقة الدفع</th><th>الأولوية</th></tr>
+    <tr><td>🕌 Bedinroom.com</td><td>فنادق مكة والمدينة حصراً</td><td>8–12% (الأعلى)</td><td>تحويل مباشر</td><td><span class="badge badge-r">🔴 قصوى</span></td></tr>
+    <tr><td>🏨 Booking.com</td><td>فنادق عالمية</td><td>4–6%</td><td>Payoneer</td><td><span class="badge badge-r">🔴 قصوى</span></td></tr>
+    <tr><td>✈️ Almosafer (DCM)</td><td>سفر خليجي</td><td>3–7%</td><td>Payoneer</td><td><span class="badge badge-b">🔵 عالية</span></td></tr>
+    <tr><td>🌏 Agoda</td><td>آسيا وعالمي</td><td>5–7%</td><td>PayPal/Payoneer</td><td><span class="badge badge-b">🔵 عالية</span></td></tr>
+    <tr><td>🌐 Trip.com</td><td>رحلات جوية وفنادق</td><td>3–6%</td><td>PayPal</td><td><span class="badge badge-g">🟢 متوسطة</span></td></tr>
+  </table>
+
+  <div class="h3sep"><h3>معادلة المحتوى الذكي — نية الشراء العالية</h3></div>
+  <div class="hl">
+    <p>🎯 <strong>الدرس من Spencer Haws وMatt Diggity:</strong><br>
+    بدل كتابة "معلومات عن مكة المكرمة" — اكتب <strong>"أفضل فنادق مكة القريبة من الحرم 2026 بكل الأسعار"</strong><br>
+    بدل "دليل السياحة في دبي" — اكتب <strong>"أرخص طريقة للسفر إلى دبي من الجزائر في 2026"</strong><br><br>
+    الكلمات ذات نية الشراء تجلب زيارات تتحول فعلاً إلى عمولات — وهذا هو الفرق بين موقع يجمع آلاف الزيارات بدون دخل وموقع يجمع مئات الزيارات بدخل ثابت.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SERVICES ══ -->
+<section id="services" class="section-full svc-dark">
+  <div class="section-inner">
+    <div class="eyebrow">⚙️ خدمات الموقع</div>
+    <h1 class="section-title">ما يقدمه SafarMates.com<br>منظومة خدمات متكاملة</h1>
+    <p class="section-lead">مُستلهَمة من NerdWallet وPCPartPicker وWirecutter وNomadic Matt — سبع فئات خدمات تجعل SafarMates الوجهة الأولى والأخيرة للمسافر العربي.</p>
+
+    <div class="h3sep"><h3>🏗️ الفئة الأولى — المحتوى والأدلة</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">📖</span><div class="svc-title">أدلة الوجهات الشاملة</div><div class="svc-desc">دليل كامل لكل مدينة: ماذا تزور، أين تأكل حلالاً، أين تصلي، كيف تتنقل، ما الميزانية المناسبة.</div><div class="svc-inspired">مُستلهَم من: Nomadic Matt</div></div>
+      <div class="svc-card"><span class="svc-icon">🕌</span><div class="svc-title">مركز الحج والعمرة</div><div class="svc-desc">دليل الشعائر خطوة بخطوة · ملفات الأئمة والقراء · قصص تاريخية من مكة والمدينة · حجز عبر Bedinroom.</div><div class="svc-inspired">محتوى لا يوجد في أي مكان آخر</div></div>
+      <div class="svc-card"><span class="svc-icon">⚖️</span><div class="svc-title">مقارنات "اختيار الماتر"</div><div class="svc-desc">في نهاية كل مقال مقارنة: توصية واحدة واضحة مع تبرير صادق. لا قوائم لا نهاية لها.</div><div class="svc-inspired">مُستلهَم من: Wirecutter</div></div>
+      <div class="svc-card"><span class="svc-icon">🗓️</span><div class="svc-title">محتوى المناسبات</div><div class="svc-desc">أفضل الوجهات لقضاء شهر رمضان · عطلة نهاية السنة · شهر العسل · رحلة العائلة · عيد الميلاد.</div><div class="svc-inspired">فرص Affiliate موسمية عالية</div></div>
+    </div>
+
+    <div class="h3sep"><h3>🛠️ الفئة الثانية — الأدوات التفاعلية</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">🧮</span><div class="svc-title">حاسبة تكلفة العمرة</div><div class="svc-desc">أدخل بلدك + موعدك + عدد أفراد عائلتك → احصل على تقدير دقيق للتكلفة الإجمالية مع روابط Bedinroom.</div><div class="svc-inspired">مُستلهَم من: NerdWallet Calculators</div></div>
+      <div class="svc-card"><span class="svc-icon">🔀</span><div class="svc-title">مقارن الفنادق</div><div class="svc-desc">قارن بين فنادق مكة والمدينة والرياض بمعايير تخص المسافر العربي: المسافة من الحرم، صلاة الجماعة، الطعام الحلال.</div><div class="svc-inspired">مُستلهَم من: PCPartPicker Tool</div></div>
+      <div class="svc-card"><span class="svc-icon">🗺️</span><div class="svc-title">مخطط الرحلة الذكي</div><div class="svc-desc">اختر وجهتك + مدتك + ميزانيتك → احصل على خطة رحلة جاهزة مع توصيات Affiliate مدمجة بشكل طبيعي.</div><div class="svc-inspired">مُستلهَم من: PCPartPicker Build Tool</div></div>
+      <div class="svc-card"><span class="svc-icon">💱</span><div class="svc-title">محول العملات السياحي</div><div class="svc-desc">محول عملات مخصص للمسافر: يُظهر ماذا يمكنك شراؤه بمبلغك في كل دولة — وليس فقط السعر الرقمي.</div><div class="svc-inspired">أداة مجانية تجلب الزيارات</div></div>
+    </div>
+
+    <div class="h3sep"><h3>👥 الفئة الثالثة — المجتمع</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">⭐</span><div class="svc-title">تقييمات الماترز</div><div class="svc-desc">تقييمات موثقة من مسافرين حقيقيين — لا مراجعات مجهولة. كل تقييم مرتبط برتبة الماتر ومصداقيته.</div><div class="svc-inspired">أقوى من TripAdvisor: موثوقية مجتمعية</div></div>
+      <div class="svc-card"><span class="svc-icon">🤝</span><div class="svc-title">شبكة التضامن العالمية</div><div class="svc-desc">ماتر في ورطة؟ ابحث عن ماترز قريبين منك في أي مدينة في العالم يمكنهم المساعدة.</div><div class="svc-inspired">ميزة حصرية لا مثيل لها</div></div>
+      <div class="svc-card"><span class="svc-icon">🏆</span><div class="svc-title">لوحة الماترز المتميزين</div><div class="svc-desc">أكثر الماترز إسهاماً · أفضل مراجعات الشهر · ماترز خبراء حسب كل وجهة. يُحفّز المشاركة الجادة.</div><div class="svc-inspired">مُستلهَم من: Reddit Awards + Duolingo Streaks</div></div>
+    </div>
+
+    <div class="h3sep"><h3>📱 الفئة الرابعة — التطبيق الذكي</h3></div>
+    <div class="content-type-grid">
+      <div class="ct-card"><div class="ct-emoji">🧭</div><div class="ct-title">رفيق السفر الذكي</div><div class="ct-desc">خرائط تفاعلية، حل مشكلات فوري، قراءة لافتات، قوانين البلد المحلية.</div></div>
+      <div class="ct-card"><div class="ct-emoji">🕌</div><div class="ct-title">وحدة العبادة</div><div class="ct-desc">أوقات الصلاة، القبلة، أقرب مسجد، أدعية السفر، دليل شعائر العمرة.</div></div>
+      <div class="ct-card"><div class="ct-emoji">🛡️</div><div class="ct-title">ميزات الأمان</div><div class="ct-desc">تنبيه طارئ، كشف كاميرات مخفية، خريطة مخاطر، نسخ احتياطي سحابي.</div></div>
+      <div class="ct-card"><div class="ct-emoji">🍽️</div><div class="ct-title">ماتر الأكل</div><div class="ct-desc">Vision AI لحساب السعرات، يوميات الطعام، تصنيف الأطباق، تقرير تغذوي للرحلة.</div></div>
+      <div class="ct-card"><div class="ct-emoji">🌍</div><div class="ct-title">الوعي الثقافي</div><div class="ct-desc">تنبيهات قبل الوصول، خريطة العادات، تقويم مواعيد دينية ووطنية.</div></div>
+      <div class="ct-card"><div class="ct-emoji">💎</div><div class="ct-title">نظام الماتر</div><div class="ct-desc">نقاط، رتب، تحديات يومية، أيقونات هوية، مقارنة مع أصدقائك.</div></div>
+    </div>
+
+    <div class="h3sep"><h3>📊 الفئة الخامسة — خدمات Affiliate</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">🏨</span><div class="svc-title">حجز الفنادق</div><div class="svc-desc">Bedinroom للعمرة + Booking.com + Agoda. الحجز مدمج بالمحتوى بشكل طبيعي — لا إعلانات مزعجة.</div><div class="svc-inspired">مُستلهَم من: The Points Guy Integration</div></div>
+      <div class="svc-card"><span class="svc-icon">✈️</span><div class="svc-title">حجز الرحلات</div><div class="svc-desc">Almosafer + Trip.com. مقارنة الأسعار مع دليل "أرخص وقت للسفر" — المحتوى يجلب الحجز.</div><div class="svc-inspired">مُستلهَم من: Skyscanner Model</div></div>
+      <div class="svc-card"><span class="svc-icon">🎒</span><div class="svc-title">منتجات السفر</div><div class="svc-desc">"أفضل حقيبة عمرة 2026" + "أدوات السفر التي يستخدمها الماترز" — مراجعات صادقة + روابط.</div><div class="svc-inspired">مُستلهَم من: Wirecutter Reviews</div></div>
+      <div class="svc-card"><span class="svc-icon">📱</span><div class="svc-title">SaaS وخدمات رقمية</div><div class="svc-desc">VPN للمسافر + eSIM دولي + تأمين سفر + تطبيقات مفيدة. عمولات شهرية متكررة.</div><div class="svc-inspired">مُستلهَم من: Authority Hacker SaaS Model</div></div>
+    </div>
+
+    <div class="h3sep"><h3>🎬 الفئة السادسة — المحتوى المرئي</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">🎥</span><div class="svc-title">ماتر في الطريق</div><div class="svc-desc">مسلسل فيديو بالذكاء الاصطناعي — 20 دقيقة للحلقة — يتبع ماتراً في رحلة كاملة مع SafarMates. Kling AI + ElevenLabs.</div><div class="svc-inspired">مُستلهَم من: National Geographic Series</div></div>
+      <div class="svc-card"><span class="svc-icon">📸</span><div class="svc-title">محتوى الماترز المباع</div><div class="svc-desc">الماتر يبيع صوره وتجاربه على SafarMates. جزء من العائد يذهب لصاحبه — اقتصاد المجتمع.</div><div class="svc-inspired">مُستلهَم من: Getty Images Community</div></div>
+    </div>
+
+    <div class="h3sep"><h3>🌱 الفئة السابعة — المستقبل</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card"><span class="svc-icon">🏨</span><div class="svc-title">فندق Mater</div><div class="svc-desc">أول فندق يحمل ختم SafarMates — مصمم للمسافر العربي المسلم من الألف إلى الياء.</div><div class="svc-inspired">المرحلة الثالثة</div></div>
+      <div class="svc-card"><span class="svc-icon">🪙</span><div class="svc-title">Mater Points</div><div class="svc-desc">نظام نقاط داخلي أولاً — ثم Mater Token ككريبتو حين يكتسب المجتمع حجماً حقيقياً.</div><div class="svc-inspired">تحقق الهوية أولاً</div></div>
+      <div class="svc-card"><span class="svc-icon">❤️</span><div class="svc-title">صندوق تضامن الماترز</div><div class="svc-desc">ماتر في ورطة مالية وهو في الخارج؟ المجتمع يساعد. تبرعات طوعية بين الماترز.</div><div class="svc-inspired">القيمة الإنسانية أعمق من التجاري</div></div>
+    </div>
+  </div>
+</section>
+
+<!-- ══ BUSINESS PHASES ══ -->
+<section id="business" class="section">
+  <div class="eyebrow">📈 خارطة النمو</div>
+  <h1 class="section-title">المراحل الثلاث<br>من المجمّع إلى الإمبراطورية</h1>
+  <p class="section-lead">التسلسل الذكي الذي يتبعه كل ناجح في عالم Affiliate: المحتوى أولاً، الجمهور ثانياً، الخدمات ثالثاً. لا تحرق المراحل.</p>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-phase">المرحلة الصفر — الآن</div><div class="tl-title">التأسيس الاستراتيجي</div><div class="tl-text">التوثيق الكامل · وثيقة الهوية · الميثاق · الورقة البيضاء · تسجيل العلامة · التخطيط التقني الكامل قبل كتابة سطر كود واحد.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-phase">المرحلة الأولى — الإطلاق</div><div class="tl-title">المجمّع الذكي (Smart Aggregator)</div><div class="tl-text">الموقع مع /sa و/umrah · 50+ مقال هجومي بكلمات نية شراء عالية · Affiliate نشط من اليوم الأول · بناء جمهور السوشيال.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-phase">المرحلة الثانية — النمو</div><div class="tl-title">المنصة المتكاملة</div><div class="tl-text">التطبيق الذكي · /gulf و/intl · نظام الماترز الرسمي · أدوات تفاعلية (حاسبة، مقارن، مخطط) · برنامج السفراء.</div></div>
+    <div class="tl-item"><div class="tl-dot"></div><div class="tl-phase">المرحلة الثالثة — التوسع</div><div class="tl-title">إمبراطورية السفر العربي</div><div class="tl-text">وكالة حجز مباشرة · فندق Mater · مسلسل "ماتر في الطريق" · منتجات مادية · Mater Token · صندوق التضامن.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ LLC ══ -->
+<section id="llc" class="section">
+  <div class="eyebrow">⚖️ الهيكل القانوني</div>
+  <h1 class="section-title">SafarMates LLC / SARL<br>شركة ذات مسؤولية محدودة</h1>
+  <p class="section-lead">النموذج القانوني المعتمد من Meta وTwitter وAirbnb في مراحلهم الأولى — يفصل أصول المؤسس الشخصية عن الشركة ويفتح أبواب الشراكات الجادة.</p>
+  <div class="llc-grid">
+    <div class="llc-item"><div class="llc-lbl">الاسم القانوني</div><div class="llc-val">SafarMates LLC</div><div class="llc-note">أو SARL SafarMates بالقانون الجزائري</div></div>
+    <div class="llc-item"><div class="llc-lbl">النوع</div><div class="llc-val">مسؤولية محدودة</div><div class="llc-note">Limited Liability Company</div></div>
+    <div class="llc-item"><div class="llc-lbl">النشاط</div><div class="llc-val">منصة سفر رقمية</div><div class="llc-note">Affiliate + محتوى + تطبيق</div></div>
+    <div class="llc-item"><div class="llc-lbl">بلد التسجيل</div><div class="llc-val">🇩🇿 الجزائر</div><div class="llc-note">+ حماية دولية WIPO</div></div>
+    <div class="llc-item"><div class="llc-lbl">المؤسس والرئيس</div><div class="llc-val">فارس</div><div class="llc-note">Founder & CEO</div></div>
+    <div class="llc-item"><div class="llc-lbl">الموقع الرسمي</div><div class="llc-val">safarmates.com</div><div class="llc-note">/sa /umrah /gulf /intl</div></div>
+  </div>
+  <div class="hl">
+    <p>📌 <strong>ملاحظة تشغيلية:</strong> في المرحلة الحالية — قبل الإطلاق — يمكن البدء كفرد بصفة "Intent to Use" في تسجيل العلامة التجارية، وتأسيس الشركة الرسمية حين يبدأ تدفق الدخل. هذا بالضبط ما فعله Zuckerberg مع Facebook من غرفة السكن الجامعي.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ ABOUT ══ -->
+<section id="about" class="section">
+  <div class="eyebrow">👋 من نحن</div>
+  <h1 class="section-title">About SafarMates<br>صفحة التعريف الرسمية</h1>
+  <p class="section-lead">ثلاث نسخ: للموقع الرسمي، للسوشيال ميديا، وللعروض التقديمية. مُصاغة بأسلوب Airbnb وNational Geographic.</p>
+  <div style="background:var(--blue-deep);border-radius:20px;padding:40px;color:white;position:relative;overflow:hidden;margin-bottom:24px;">
+    <div style="position:absolute;top:-30px;left:-30px;width:120px;height:120px;border-radius:50%;background:rgba(244,168,37,0.08);"></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:16px;">📝 نسخة الموقع الكاملة — عربي</div>
+    <div style="font-size:14px;line-height:2.1;color:rgba(255,255,255,0.85);position:relative;z-index:1;">
+      SafarMates وُلدت من سؤال بسيط: لماذا لا يوجد مكان رقمي واحد يفهم المسافر العربي حقاً؟<br><br>
+      نحن منصة سفر عربية أولاً — نجمع بين عمق المعلومة، وصدق التجربة، وقوة المجتمع. لسنا مجرد محرك بحث، ولا مجرد موقع حجز. نحن الرفيق الرقمي الذي كنت تحتاجه في كل رحلة — من أول فكرة حتى لحظة العودة.<br><br>
+      كل شخص في فريقنا مسافر قبل أن يكون موظفاً. نؤمن أن السفر يُغيّر الناس — ونريد أن نُغيّر طريقة السفر للعرب.
+    </div>
+    <div style="border-top:1px solid rgba(255,255,255,0.08);margin:24px 0;"></div>
+    <div style="font-size:10px;font-weight:700;letter-spacing:3px;color:var(--gold);margin-bottom:16px;">📝 English Version — Full Site</div>
+    <div style="font-size:14px;line-height:2.1;color:rgba(255,255,255,0.75);direction:ltr;position:relative;z-index:1;">
+      SafarMates was born from a simple question: why doesn't a single digital space truly understand the Arab traveler?<br><br>
+      We are an Arabic-first travel platform that brings together deep information, authentic experiences, and community power. We're not just a search engine, and not just a booking site. We're the digital companion you needed on every journey — from the first spark of an idea to the moment you return home.<br><br>
+      Everyone on our team is a traveler before they're an employee. We believe travel changes people — and we want to change the way Arabs travel.
+    </div>
+  </div>
+  <div class="grid2">
+    <div class="card"><span class="card-icon">📱</span><div class="card-title">Bio السوشيال — عربي</div><div class="card-text" style="direction:rtl;font-size:14px;line-height:2;">🌍 رفيقك الرقمي في كل رحلة<br>✈️ دليل السفر العربي الأول<br>🕌 حج وعمرة | خليج | عالم<br>📲 safarmates.com</div></div>
+    <div class="card"><span class="card-icon">🌐</span><div class="card-title">Bio Social — English</div><div class="card-text" style="direction:ltr;font-size:13px;line-height:2;">🌍 Your Arabic-first travel companion<br>✈️ Trusted guides for Arab travelers worldwide<br>🕌 Hajj & Umrah | Gulf | International<br>📲 safarmates.com</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TOS ══ -->
+<section id="tos" class="section">
+  <div class="eyebrow">📋 الشروط والأحكام</div>
+  <h1 class="section-title">Terms & Conditions<br>شروط الاستخدام</h1>
+  <p class="section-lead">مُصاغة بأسلوب Meta وAirbnb وAnthropic — واضحة ومحترمة وتحمي الطرفين. تُطبَّق على الموقع والتطبيق وجميع منصات SafarMates.</p>
+  <div class="tos-art"><div class="tos-head">📌 المادة 1 — القبول والموافقة</div><div class="tos-body">باستخدامك لمنصة SafarMates (الموقع، التطبيق، أو أي من خدماتنا) فإنك توافق على هذه الشروط بالكامل. <strong>SafarMates LLC</strong> محفوظة لها جميع الحقوق وفق القوانين المعمول بها.</div></div>
+  <div class="tos-art"><div class="tos-head">👤 المادة 2 — حساب الماتر وشروط التسجيل</div><div class="tos-body">لإنشاء حساب ماتر، يجب أن يكون عمرك 13 سنة فأكثر. أنت مسؤول مسؤولية كاملة عن حسابك. يُحظر إنشاء حسابات مزيفة أو انتحال هوية الغير.</div></div>
+  <div class="tos-art"><div class="tos-head">✍️ المادة 3 — المحتوى الذي ينشره المستخدم</div><div class="tos-body">أنت تمتلك محتواك. بنشره على SafarMates تمنحنا ترخيصاً لعرضه داخل المنصة. <strong>لن نبيع محتواك لأطراف ثالثة</strong> دون إذنك. المحتوى الجيد قد يكسبك نقاط ماتر.</div></div>
+  <div class="tos-art"><div class="tos-head">💰 المادة 4 — الخدمات والحجوزات والعمولات</div><div class="tos-body">SafarMates في مرحلتها الحالية تعمل كمجمّع (Aggregator). <strong>SafarMates ليست مسؤولة عن سياسات الإلغاء</strong> الخاصة بجهات الحجز الثالثة. نحن نتقاضى عمولة Affiliate — وهذا لا يُضاف على سعرك.</div></div>
+  <div class="tos-art"><div class="tos-head">🔒 المادة 5 — الخصوصية وحماية البيانات</div><div class="tos-body">نحن لا نبيع بياناتك الشخصية. نلتزم بـ GDPR للمستخدمين الأوروبيين وبأنظمة الجزائر والسعودية. يحق لك طلب حذف بياناتك عبر: <strong>privacy@safarmates.com</strong></div></div>
+  <div class="tos-art"><div class="tos-head">🚫 المادة 6 — السلوك المحظور</div><div class="tos-body">يُحظر: نشر معلومات مضللة · استخدام المنصة لنشاط مخالف للقانون · انتحال هوية SafarMates · محاولة اختراق الأنظمة · تقييمات مزيفة. المخالفة = تعليق الحساب نهائياً.</div></div>
+  <div class="tos-art"><div class="tos-head">⚖️ المادة 7 — حدود المسؤولية</div><div class="tos-body">SafarMates تقدم المعلومات بحسن نية لكنها <strong>لا تضمن دقة 100%</strong>. المستخدم مسؤول عن التحقق من المعلومات الحساسة (تأشيرات، أوضاع أمنية) من مصادر رسمية.</div></div>
+  <div class="tos-art"><div class="tos-head">🌍 المادة 8 — القانون والتسوية</div><div class="tos-body">تخضع هذه الشروط لقوانين <strong>الجزائر</strong>. النزاعات الدولية تُحسم وفق قواعد WIPO Arbitration. محكمة الاختصاص: المحاكم التجارية في الجزائر العاصمة.</div></div>
+  <div class="tos-art"><div class="tos-head">📧 المادة 9 — التواصل</div><div class="tos-body">قانوني: <strong>legal@safarmates.com</strong> · خصوصية: <strong>privacy@safarmates.com</strong> · دعم: <strong>support@safarmates.com</strong> · شراكات: <strong>partners@safarmates.com</strong> · إعلام: <strong>press@safarmates.com</strong></div></div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SOCIAL ══ -->
+<section id="social" class="section">
+  <div class="eyebrow">📱 منصات التواصل</div>
+  <h1 class="section-title">الحضور الرقمي الموحّد<br>@SafarMates</h1>
+  <p class="section-lead">الاسم الموحّد على جميع المنصات: <strong>@SafarMates</strong> — احجزه فوراً حتى على المنصات التي لن تستخدمها الآن. هذا ما تعلمناه من Twitter وMeta في بداياتهما.</p>
+  <div class="h3sep"><h3>🔴 أولوية قصوى — ابدأ بها الآن</h3></div>
+  <div class="social-grid">
+    <div class="soc"><div class="soc-ic" style="background:#1877F2;">📘</div><div><div class="soc-name">Facebook</div><div class="soc-handle">@SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#E1306C;">📸</div><div><div class="soc-name">Instagram</div><div class="soc-handle">@safarmates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#000;">🐦</div><div><div class="soc-name">X / Twitter</div><div class="soc-handle">@SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#FF0050;">🎵</div><div><div class="soc-name">TikTok</div><div class="soc-handle">@safarmates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#2CA5E0;">✈️</div><div><div class="soc-name">Telegram</div><div class="soc-handle">@SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#25D366;">💬</div><div><div class="soc-name">WhatsApp</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#FF0000;">▶️</div><div><div class="soc-name">YouTube</div><div class="soc-handle">@SafarMates</div></div></div>
+  </div>
+  <div class="h3sep"><h3>🟡 أولوية ثانية</h3></div>
+  <div class="social-grid">
+    <div class="soc"><div class="soc-ic" style="background:#FFFC00;">👻</div><div><div class="soc-name">Snapchat</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#5865F2;">🎮</div><div><div class="soc-name">Discord</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#FF4500;">🤖</div><div><div class="soc-name">Reddit</div><div class="soc-handle">r/SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#E60023;">📌</div><div><div class="soc-name">Pinterest</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#0A66C2;">💼</div><div><div class="soc-name">LinkedIn</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#CC0000;">❓</div><div><div class="soc-name">Quora</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#9146FF;">🟣</div><div><div class="soc-name">Twitch</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#181717;">💻</div><div><div class="soc-name">GitHub</div><div class="soc-handle">SafarMates</div></div></div>
+    <div class="soc"><div class="soc-ic" style="background:#00B2FF;">🇩🇿</div><div><div class="soc-name">وان الجزائري</div><div class="soc-handle">SafarMates</div></div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ PAYMENT ══ -->
+<section id="payment" class="section">
+  <div class="eyebrow">💳 وسائل الدفع</div>
+  <h1 class="section-title">البنية المالية<br>Payment Infrastructure</h1>
+  <p class="section-lead">Payoneer وPayPal — الخيار ذاته لآلاف منصات Affiliate العالمية. كلاهما مقبول رسمياً في الجزائر لاستقبال العمولات الدولية.</p>
+  <div class="pay-grid">
+    <div class="pay-card"><div class="pay-logo">🟡</div><div class="pay-name">Payoneer</div><div class="pay-desc">الأمثل لاستقبال عمولات Affiliate من Booking.com وAlmosafer وAgoda. يوفر حساباً أمريكياً وأوروبياً بدون فتح شركة في الخارج.</div><div class="pay-tag">✅ الأولوية الأولى</div></div>
+    <div class="pay-card"><div class="pay-logo">🔵</div><div class="pay-name">PayPal Business</div><div class="pay-desc">معيار عالمي. يُستخدم مع شركاء Affiliate الذين لا يدعمون Payoneer. يتطلب وثائق الشركة للحساب Business.</div><div class="pay-tag">✅ أولوية ثانية</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ TRADEMARK ══ -->
+<section id="trademark" class="section">
+  <div class="eyebrow">™️ العلامة التجارية</div>
+  <h1 class="section-title">خطة تسجيل SafarMates<br>Trademark Registration</h1>
+  <p class="section-lead">ما يُسجَّل، في أي فئات، وبأي ترتيب — مرجع للتنفيذ حين يحين الوقت.</p>
+  <div class="grid3">
+    <div class="card"><span class="card-icon">1️⃣</span><div class="card-title">ما يُسجَّل</div><div class="card-text">• SafarMates — Word Mark<br>• الاسم بالعربية<br>• الشعار البصري Logo</div></div>
+    <div class="card"><span class="card-icon">2️⃣</span><div class="card-title">فئات Nice الأربع</div><div class="card-text">• <b>39</b> — خدمات السفر والحجز<br>• <b>42</b> — المنصة الرقمية والتطبيق<br>• <b>43</b> — معلومات الإقامة<br>• <b>35</b> — Affiliate وخدمات تجارية</div></div>
+    <div class="card"><span class="card-icon">3️⃣</span><div class="card-title">الوضع القانوني الحالي</div><div class="card-text">التسجيل كفرد بعنوان شخصي بالجزائر صحيح 100%. لا يُشترط شركة أو مقر للتقديم كـ "Intent to Use".</div></div>
+  </div>
+  <div class="tm-steps">
+    <div class="tm-step"><div class="tm-step-title">🇩🇿 INAPI الجزائر</div><div class="tm-step-text">التسجيل المحلي كفرد — الخطوة الأولى الإلزامية كأساس للتسجيل الدولي.</div></div>
+    <div class="tm-step"><div class="tm-step-title">🌍 WIPO مدريد</div><div class="tm-step-text">طلب واحد يغطي 130+ دولة — يُقدَّم بعد التسجيل الجزائري مباشرة.</div></div>
+    <div class="tm-step"><div class="tm-step-title">🇸🇦 SAIP السعودية</div><div class="tm-step-text">أولوية عبر مدريد — السوق الأهم والأعلى عائداً لـ SafarMates.</div></div>
+    <div class="tm-step"><div class="tm-step-title">🇬🇧 UK IPO بريطانيا</div><div class="tm-step-text">أولوية ثانية عبر مدريد — سوق عربي مهاجر ضخم وبوابة أوروبية.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CHARTER ══ -->
+<section id="charter" class="section">
+  <div class="eyebrow">📜 الوثيقة الثانية</div>
+  <h1 class="section-title">ميثاق الماترز<br>The Mater Charter</h1>
+  <p class="section-lead">دستور مجتمع الماترز — حقوقهم، واجباتهم، قيمهم، وما يجعلهم أكثر من مجرد مستخدمين.</p>
+  <div class="blockquote"><p>الماتر ليس مجرد مسافر — هو رسول ثقافة، شاهد على العالم، وجسر بين الشعوب.</p><cite>— ديباجة الميثاق</cite></div>
+  <div class="charter-art"><div class="charter-num">1</div><div class="charter-title">تعريف الماتر</div><div class="charter-text">الماتر كل إنسان آمن بأن الرحلة ليست مجرد تنقل بين مطارات — بل رحلة نمو داخلي. لا يهمه جنسيته ولا ميزانيته — يهمه عمق تجربته وما يعطيه لمجتمعه.</div></div>
+  <div class="charter-art"><div class="charter-num">2</div><div class="charter-title">قانون الاستحقاق</div><div class="charter-text">رتبة الماتر لا تُشترى ولا تُوهب. تُكتسب فقط بثلاثة: عمق التجربة الموثقة، والعطاء الحقيقي للمجتمع، والسلوك الذي يعكس قيم الماترز. الماتر الذي يسافر بالقطار ويكتب تجربة صادقة يستحق أكثر ممن يسافر بالطائرة الخاصة ويصمت.</div></div>
+  <div class="charter-art"><div class="charter-num">3</div><div class="charter-title">حقوق الماتر</div><div class="charter-text">لكل ماتر الحق في: الوصول إلى المحتوى بالتساوي · التعبير عن رأيه الصادق بدون خوف · الحصول على مساعدة من الماترز في أي مكان · الاعتراض على أي قرار غير عادل عبر قناة رسمية.</div></div>
+  <div class="charter-art"><div class="charter-num">4</div><div class="charter-title">واجبات الماتر</div><div class="charter-text">الصدق في التقييمات · احترام ثقافات الشعوب · مساعدة ماتر آخر في ورطة · لا محتوى مضلل أو مسيء · الإسهام في المجتمع لا الأخذ منه فقط.</div></div>
+  <div class="charter-art"><div class="charter-num">5</div><div class="charter-title">تضامن الماترز</div><div class="charter-text">"ماتر في ورطة — كل الماترز معه." شعار وليس شعاراً فارغاً. الماتر يُساعد ماتراً آخر بالمعلومة، بالتوجيه، أو بمصاحبته لأقرب سفارة. هذا ليس شرطاً — هذا شرف.</div></div>
+  <div class="charter-art"><div class="charter-num">6</div><div class="charter-title">الماتر والأماكن المقدسة</div><div class="charter-text">حين يزور الماتر مكة أو المدينة أو أي مكان مقدس — المحتوى الذي ينشره يكون بمستوى المكان. ليس للاستعراض، بل للتوثيق الرفيع الذي يليق بهذه الأماكن.</div></div>
+  <div class="charter-art"><div class="charter-num">7</div><div class="charter-title">ما يُخرج من المجتمع</div><div class="charter-text">يُعلَّق الحساب عند: نشر معلومة كاذبة ضارة · إهانة شعب أو ثقافة · استخدام المجتمع للتسويق المخفي أو الاحتيال · انتهاك خصوصية مكان أو شخص.</div></div>
+  <div class="blockquote"><p>الماتر يسافر ليعود أكثر حكمة — لا ليُثبت أنه زار أكثر الأماكن.</p><cite>— روح الميثاق</cite></div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ WHITE PAPER ══ -->
+<section id="whitepaper" class="section-full wp-dark">
+  <div class="section-inner">
+    <div class="eyebrow">📄 الوثيقة الثالثة</div>
+    <h1 class="section-title">الورقة البيضاء<br>SafarMates White Paper</h1>
+    <p class="section-lead">لماذا يوجد SafarMates، كيف يعمل، وما الذي يجعله أكثر من موقع سفر. مُلهَمة من Bitcoin White Paper — موجزة، جريئة، رؤيوية.</p>
+
+    <div class="wp-block" style="border-color:rgba(244,168,37,0.4);background:rgba(244,168,37,0.06);">
+      <div class="wp-block-title">📌 الملخص التنفيذي — Abstract</div>
+      <div class="wp-block-text">المسافر العربي يعيش مشكلة حقيقية: ينفق الوقت في عشرات المواقع الأجنبية التي لا تفهمه ولا تتحدث لغته الحقيقية ولا تحترم قيمه. SafarMates هو الحل الشامل — نظام رقمي يجمع المعلومة الموثوقة والمجتمع الحقيقي والخدمة العملية في مكان واحد، بلغة واحدة، بهوية تليق بالمسافر العربي.</div>
+    </div>
+
+    <div class="h3sep"><h3>المشكلة — The Problem</h3></div>
+    <div class="wp-2col">
+      <div class="wp-block"><div class="wp-block-title">🌐 فجوة اللغة والثقافة</div><div class="wp-block-text">المواقع الكبرى تُفكّر بالإنجليزية حتى في نسخها العربية. المحتوى مُترجم لا مُصمَّم. المسافر المسلم يبحث في ويكيبيديا عن أماكن الصلاة في فيينا — هذا عيب في المنظومة لا في المسافر.</div></div>
+      <div class="wp-block"><div class="wp-block-title">🤝 غياب المجتمع</div><div class="wp-block-text">المسافر العربي يثق بتجربة صديق أكثر من ألف تقييم على TripAdvisor. لا يوجد مكان رقمي موثوق يجمع هذه التجارب بالعربية بطريقة منظمة تضمن جودة المحتوى.</div></div>
+      <div class="wp-block"><div class="wp-block-title">📊 تشتت المعلومة</div><div class="wp-block-text">لتخطيط رحلة واحدة يحتاج المسافر العربي: موقع حجز + دليل سياحي + مجموعة فيسبوك + قناة يوتيوب + حساب انستغرام. SafarMates يجمع كل هذا.</div></div>
+      <div class="wp-block"><div class="wp-block-title">🕌 إهمال الحج والعمرة رقمياً</div><div class="wp-block-text">13 مليار دولار سنوياً في اقتصاد الحج والعمرة — لا يوجد مرجع رقمي شامل بمستوى هذا الحدث الإنساني. هذا فراغ يجب أن يملأه العرب أنفسهم.</div></div>
+    </div>
+
+    <div class="h3sep"><h3>الحل — المعمارية الرباعية</h3></div>
+    <div class="wp-block">
+      <div class="wp-block-title">🏗️ أربع طبقات متكاملة</div>
+      <div class="wp-block-text">
+        <strong style="color:var(--gold-light);">① طبقة المحتوى</strong> — مقالات عميقة، أدلة شاملة، محتوى حج وعمرة لا مثيل له، مراجعات صادقة على منهجية Wirecutter.<br><br>
+        <strong style="color:var(--gold-light);">② طبقة المجتمع</strong> — نظام الماترز، الرتب، التقييمات الموثوقة، التضامن العالمي بين المسافرين.<br><br>
+        <strong style="color:var(--gold-light);">③ طبقة الخدمات</strong> — حجوزات Affiliate، أدوات تفاعلية، مقارنات بنية الشراء العالية، خطط سفر مباشرة مستقبلاً.<br><br>
+        <strong style="color:var(--gold-light);">④ طبقة التكنولوجيا</strong> — تطبيق ذكي، AI مسافر، ميزات صحة وأمان وترجمة وعبادة — كل شيء في جيب الماتر.
+      </div>
+    </div>
+
+    <div class="h3sep"><h3>المبادئ الستة — Core Principles</h3></div>
+    <div class="wp-2col">
+      <div class="wp-block"><div class="wp-block-title">① الهوية قبل الخدمة</div><div class="wp-block-text">Airbnb يبيع "Belong Anywhere". National Geographic يبيع روح الاستكشاف. SafarMates يبيع هوية المسافر العربي الفخور بنفسه.</div></div>
+      <div class="wp-block"><div class="wp-block-title">② العدالة المُصمَّمة</div><div class="wp-block-text">أي نظام امتيازات يكافئ الغنى يخون المسافر. SafarMates يضمن بالتصميم أن الرتبة تعكس عمق التجربة لا سمك المحفظة.</div></div>
+      <div class="wp-block"><div class="wp-block-title">③ المجتمع كحصن اقتصادي</div><div class="wp-block-text">مجتمع حقيقي يملك ولاء لا يُشترى. Booking.com لا يستطيع بناء في عشر سنوات ما يبنيه SafarMates من ثقة مجتمعية في سنتين.</div></div>
+      <div class="wp-block"><div class="wp-block-title">④ التسلسل الذكي</div><div class="wp-block-text">المحتوى أولاً ← الجمهور ← Affiliate ← وكالة حجز ← منتجات مادية ← Mater Token. لا تُحرق مراحل — كل مرحلة تُموّل التالية.</div></div>
+      <div class="wp-block"><div class="wp-block-title">⑤ ثنائية اللغة كاستراتيجية</div><div class="wp-block-text">المحتوى الإنجليزي في SafarMates ليس ترجمة للعربي — هو بوابة للعالم. يُعرّف العالم بالمسافر العربي المسلم من منظوره هو.</div></div>
+      <div class="wp-block"><div class="wp-block-title">⑥ محتوى نية الشراء العالية</div><div class="wp-block-text">الدرس من Matt Diggity وSpencer Haws: "أفضل فندق عمرة مكة 2026" أربح بعشرات الأضعاف من "معلومات عن مكة". كل مقال هجوم استراتيجي.</div></div>
+    </div>
+
+    <div style="background:rgba(244,168,37,0.09);border:1px solid rgba(244,168,37,0.25);border-radius:18px;padding:44px;margin-top:40px;text-align:center;">
+      <div style="font-family:'Amiri',serif;font-size:clamp(24px,4vw,40px);color:white;margin-bottom:14px;">"رفاق كل رحلة"</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.35);letter-spacing:4px;text-transform:uppercase;margin-bottom:24px;">Your Journey, Our Expertise</div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.25);">SafarMates — الوثيقة الرئيسية الشاملة · الإصدار الثاني · 2026</div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ LUXURY & EXPERIENCES ══ -->
+<section id="luxury" class="section">
+  <div class="eyebrow">💎 السياحة الفاخرة</div>
+  <h1 class="section-title">قسم التجارب الحصرية<br>SafarMates Experiences</h1>
+  <p class="section-lead">الماتر الفاخر لا يبحث عن أرخص رحلة — بل عن تجربة لا يجدها في أوروبا ولا الخليج. هذا القسم يستهدف جمهور Bleisure — رجال الأعمال الذين يدمجون العمل والسياحة — وعمولته أعلى ×10 من السائح العادي.</p>
+
+  <div class="h3sep"><h3>مفهوم Bleisure — الجمهور الأعلى قيمة</h3></div>
+  <div class="hl-blue hl">
+    <p>💡 <strong>Bleisure = Business + Leisure</strong><br>
+    رجل أعمال خليجي يأتي الجزائر لمؤتمر → يقضي يومين في الصحراء مع SafarMates. مدير تنفيذي أوروبي يزور المنطقة → يضيف تجربة طاسيلي لجدوله. هذا الجمهور لا يسأل عن السعر — يسأل عن الجودة والخصوصية.</p>
+  </div>
+
+  <div class="h3sep"><h3>التجارب الحصرية — Signature Experiences</h3></div>
+  <div class="svc-grid" style="--cols:3;">
+    <div class="card"><span class="card-icon">🐪</span><div class="card-title">ركوب الجمال عند الشروق</div><div class="card-text">تجربة في قلب الكثبان الذهبية — لا تجدها في أوروبا ولا الخليج. صور لا تُنسى، تجربة روحانية. عمولة: 20–30%.</div></div>
+    <div class="card"><span class="card-icon">🏕️</span><div class="card-title">تخييم فاخر تحت النجوم</div><div class="card-text">ليلة في الصحراء بعيداً عن التلوث الضوئي — سماء كاملة النجوم. خيام VIP، طعام تقليدي، تلسكوب. عمولة: 25%.</div></div>
+    <div class="card"><span class="card-icon">🌅</span><div class="card-title">عشاء شواء صحراوي</div><div class="card-text">عشاء تحت النجوم مع موسيقى طوارق أصيلة. تجربة ثقافية + غذائية لا مثيل لها. عمولة: 15–20%.</div></div>
+    <div class="card"><span class="card-icon">📸</span><div class="card-title">جولة تصوير في الطاسيلي</div><div class="card-text">رحلة تصوير احترافية في أجمل مناطق الجزائر — مرشد خاص + ضوء ذهبي + نقوش صخرية عمرها آلاف السنين.</div></div>
+    <div class="card"><span class="card-icon">🏇</span><div class="card-title">ركوب الخيل العربية</div><div class="card-text">الخيل العربية الأصيلة في الصحراء — تجربة ملكية نادرة. متاحة لكل مستويات الخبرة. عمولة: 20%.</div></div>
+    <div class="card"><span class="card-icon">🗿</span><div class="card-title">جولة حضارة الطوارق</div><div class="card-text">لقاء حرفيين محليين، تعلم الأزياء التقليدية، استكشاف ثقافة فريدة لا توجد إلا هنا. عمولة: 15%.</div></div>
+  </div>
+
+  <div class="h3sep"><h3>نموذج العمل — من منصة إلى سوق تجارب</h3></div>
+  <div class="timeline">
+    <div class="tl-item"><div class="tl-dot"></div>
+      <div class="tl-phase">المرحلة الأولى</div>
+      <div class="tl-title">امتلاك الزائر المهتم</div>
+      <div class="tl-text">محتوى متخصص جداً: "أفضل تجارب الصحراء الجزائرية للأجانب 2026" + "Sahara Algeria luxury camp" + "Algeria desert experience for executives" — كل مقال صفحة هبوط مستقلة بنموذج طلب.</div>
+    </div>
+    <div class="tl-item"><div class="tl-dot"></div>
+      <div class="tl-phase">المرحلة الثانية</div>
+      <div class="tl-title">دليل الوكالات المجاني</div>
+      <div class="tl-text">أفضل 10 وكالات لرحلات جانت والطاسيلي — في البداية مجاناً. الوكالات تحصل على ظهور، SafarMates يبني قاعدة بيانات وثقة.</div>
+    </div>
+    <div class="tl-item"><div class="tl-dot"></div>
+      <div class="tl-phase">المرحلة الثالثة</div>
+      <div class="tl-title">التحول إلى سوق تجارب</div>
+      <div class="tl-text">بعد 30–50 إحالة ناجحة — نتفاوض مع الوكالات: 10–20% عمولة لكل حجز. من يملك الزائر يملك السوق — هذه قاعدة لا تتغير.</div>
+    </div>
+    <div class="tl-item"><div class="tl-dot"></div>
+      <div class="tl-phase">المرحلة الرابعة</div>
+      <div class="tl-title">اشتراك الوكالات المميز</div>
+      <div class="tl-text">ظهور عادي = مجاني. ظهور مميز في أعلى النتائج = 50–300 دولار/شهر حسب عدد الزيارات. الوكالات تدفع لأنك تملك جمهورهم.</div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>استهداف LinkedIn للجمهور الفاخر</h3></div>
+  <div class="grid3">
+    <div class="card"><span class="card-icon">🇸🇦</span><div class="card-title">المديرون التنفيذيون في الخليج</div><div class="card-text">محتوى LinkedIn: "فرص الاستثمار في الجزائر" + "السياحة الصحراوية الراقية" + "تجارب رجال أعمال زاروا الجزائر".</div></div>
+    <div class="card"><span class="card-icon">🇪🇺</span><div class="card-title">رواد الأعمال في أوروبا</div><div class="card-text">محتوى بالفرنسية والإنجليزية: "Algeria hidden gem for executives" + "Tassili private expedition" + "Sahara luxury escape".</div></div>
+    <div class="card"><span class="card-icon">🌍</span><div class="card-title">المستثمرون المهتمون بأفريقيا</div><div class="card-text">الجزائر كوجهة Bleisure ناشئة — مؤتمر + صحراء = تجربة لا تُنسى. محتوى يستهدف هذه الزاوية حصراً.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ MATER KIT ══ -->
+<section id="materkit" class="section-full svc-dark">
+  <div class="section-inner">
+    <div class="eyebrow">🎒 المنتجات المادية</div>
+    <h1 class="section-title">Mater Kit<br>طقم هوية الماتر المادية</h1>
+    <p class="section-lead">الهوية الرقمية وحدها لا تكفي — الماتر يحمل هويته في العالم الحقيقي. Mater Kit هو الطقم المادي الذي يجعل كل ماتر معروفاً في أي مطار أو صحراء أو مدينة في العالم.</p>
+
+    <div class="h3sep"><h3>🧰 محتويات الطقم الأساسي</h3></div>
+    <div class="svc-grid">
+      <div class="svc-card">
+        <span class="svc-icon">📓</span>
+        <div class="svc-title">دفتر يوميات الماتر + قلم</div>
+        <div class="svc-desc">دفتر سفر مصمم خصيصاً لـ SafarMates — صفحات لتوثيق الرحلات، خرائط فارغة، مقتطفات من الميثاق. شعار SafarMates منقوش على الغلاف الجلدي.</div>
+        <div class="svc-inspired">Mater Journal — موثق رحلاتي</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🔪</span>
+        <div class="svc-title">سكين جيب + بوصلة</div>
+        <div class="svc-desc">أداة عملية للمسافر الجاد. نقش "Mater" على النصل. البوصلة الكلاسيكية — تراث وظيفي يعكس روح الماتر الاستكشافية.</div>
+        <div class="svc-inspired">للماتر Gold وما فوق</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">📯</span>
+        <div class="svc-title">صفارة طوارئ</div>
+        <div class="svc-desc">أداة أمان أساسية — في كل رحلة برية أو صحراوية. خفيفة، صامدة، وترمز لروح التضامن بين الماترز.</div>
+        <div class="svc-inspired">الأمان جزء من هوية الماتر</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">🗝️</span>
+        <div class="svc-title">حاملة مفاتيح ذكية + GPS</div>
+        <div class="svc-desc">GPS مدمج متصل بتطبيق SafarMates — في حالة الطوارئ يُرسل موقعك للماترز القريبين تلقائياً. أصغر وأذكى أداة في الطقم.</div>
+        <div class="svc-inspired">مُستلهَم من: Apple AirTag + تضامن الماترز</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">💳</span>
+        <div class="svc-title">حافظة كروت الماتر</div>
+        <div class="svc-desc">حافظة جلدية أنيقة تحمل كرت هوية الماتر الرسمي — الاسم، الرتبة، رقم الماتر الفريد، QR Code يفتح ملفه في التطبيق.</div>
+        <div class="svc-inspired">بطاقة هوية المسافر العربي</div>
+      </div>
+      <div class="svc-card">
+        <span class="svc-icon">📍</span>
+        <div class="svc-title">إبرة رتبة الماتر — Mater Badge</div>
+        <div class="svc-desc">شارة معدنية تُثبَّت فوق جيب اللافاست — تحمل شعار SafarMates ورمز الرتبة. Silver فضية، Gold ذهبية، Diamond زرقاء لامعة. الماترز يتعرفون على بعضهم.</div>
+        <div class="svc-inspired">🏅 أهم قطعة في الطقم — الهوية المرئية</div>
+      </div>
+    </div>
+
+    <div class="h3sep"><h3>💰 نموذج الربح من Mater Kit</h3></div>
+    <div class="wp-2col">
+      <div class="wp-block">
+        <div class="wp-block-title">🎁 طقم Silver — للبداية</div>
+        <div class="wp-block-text">دفتر + قلم + صفارة + حافظة كروت + إبرة Silver<br><br><strong style="color:var(--gold-light);">السعر المقترح: 35–50 دولار</strong><br>التكلفة التقديرية: 12–18 دولار<br>الهامش: ~65%</div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">🎁 طقم Gold — للمتمرس</div>
+        <div class="wp-block-text">كل Silver + سكين + بوصلة + إبرة Gold<br><br><strong style="color:var(--gold-light);">السعر المقترح: 85–120 دولار</strong><br>التكلفة التقديرية: 30–40 دولار<br>الهامش: ~65%</div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">🎁 طقم Diamond — للخبير</div>
+        <div class="wp-block-text">كل Gold + حاملة مفاتيح GPS + كرت Diamond معدني + صندوق هدية فاخر<br><br><strong style="color:var(--gold-light);">السعر المقترح: 180–250 دولار</strong><br>التكلفة التقديرية: 65–85 دولار<br>الهامش: ~64%</div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">📅 استراتيجية الإطلاق</div>
+        <div class="wp-block-text">المرحلة الأولى: الإبرة + حافظة الكروت فقط — أرخص وأسرع إنتاجاً.<br>المرحلة الثانية: الطقم الكامل بعد تحقق الطلب.<br>المرحلة الثالثة: GPS حاملة المفاتيح حين يكتمل التطبيق.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ APP NEW FEATURES ══ -->
+<section id="appfeatures" class="section">
+  <div class="eyebrow">📱 ميزات التطبيق الجديدة</div>
+  <h1 class="section-title">الإضافات التقنية<br>شبكة الماترز الحية</h1>
+  <p class="section-lead">ميزتان تجعلان SafarMates شيئاً لم يوجد من قبل — ليست تقنية فحسب، بل بنية اجتماعية حية تربط الماترز في العالم الحقيقي.</p>
+
+  <div class="h3sep"><h3>🔵 مستشعر الماترز القريبين</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">📡</span>
+      <div class="card-title">كيف يعمل</div>
+      <div class="card-text">
+        الماتر يُشغّل الميزة حين يريد ← يظهر له الماترز النشطون في نفس المدينة على الخريطة ← يمكنه التواصل معهم مباشرة داخل التطبيق.<br><br>
+        قابل للإطفاء الكامل في أي وقت — الخصوصية مكفولة بالتصميم لا بالوعود.
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">💡</span>
+      <div class="card-title">لماذا هذا ثوري</div>
+      <div class="card-text">
+        ماتر وصل إلى طوكيو لأول مرة → يرى أن هناك 3 ماترز في المدينة → يتواصل → يحصل على نصائح من عايش المدينة فعلاً.<br><br>
+        لا يملك هذه الميزة TripAdvisor ولا Booking ولا أي منافس عربي أو عالمي.
+      </div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>🆘 زر النجدة الاستعلامية</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">🚨</span>
+      <div class="card-title">كيف يعمل</div>
+      <div class="card-text">
+        ماتر في ورطة (ضاع، مريض، محتاج مساعدة) → يضغط زر النجدة → يصل الإشعار لكل الماترز في المدينة → كل ماتر يختار يرد أو لا.<br><br>
+        <strong>لا إلزام — لا ضغط.</strong> ثقافة المجتمع وحدها تجعل الرد شرفاً وليس واجباً قانونياً.
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">الضمانات والحدود</div>
+      <div class="card-text">
+        الزر يُستخدم للاستفسار والإرشاد فقط — ليس لطلب مال أو موارد مادية.<br><br>
+        الماتر الذي يُسيء استخدام الزر يُعلَّق حسابه فوراً وفق المادة الثامنة من الميثاق.<br><br>
+        سجل الاستخدام محفوظ لحماية الجميع.
+      </div>
+    </div>
+  </div>
+
+  <div class="hl">
+    <p>⚡ <strong>المعادلة الإنسانية:</strong><br>
+    مستشعر الماترز + زر النجدة + GPS حاملة المفاتيح = <strong>أول شبكة أمان إنسانية للمسافر العربي في التاريخ.</strong><br>
+    هذا ليس تطبيقاً — هذا مجتمع حي يتنفس في العالم الحقيقي.</p>
+  </div>
+
+  <div class="h3sep"><h3>أدوات تفاعلية إضافية</h3></div>
+  <div class="grid3">
+    <div class="card"><span class="card-icon">🤖</span><div class="card-title">مولد برنامج الرحلة AI</div><div class="card-text">أدخل: عدد الأيام + الميزانية + عدد الأشخاص + نوع الرحلة → احصل على خطة كاملة فورية مع روابط Affiliate مدمجة. يجمع بيانات العملاء المحتملين يومياً.</div></div>
+    <div class="card"><span class="card-icon">📊</span><div class="card-title">صفحات مقارنة الوجهات</div><div class="card-text">"الجزائر أم المغرب؟" · "دبي أم إسطنبول؟" · "الجزائر أم السعودية للعمرة؟" — أكثر ما يبحث عنه الخليجيون والأوروبيون قبل اتخاذ قرار السفر.</div></div>
+    <div class="card"><span class="card-icon">🗺️</span><div class="card-title">خريطة التجارب التفاعلية</div><div class="card-text">خريطة مرئية لكل تجربة في الجزائر — اضغط على نقطة → تفاصيل التجربة + السعر + نموذج الطلب. مجانية مقابل البريد الإلكتروني.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ NEW REVENUE STREAMS ══ -->
+<section id="revenue" class="section">
+  <div class="eyebrow">💰 طرق الربح الجديدة</div>
+  <h1 class="section-title">مصادر الدخل الكاملة<br>خارطة الربح الشاملة</h1>
+  <p class="section-lead">من الـ Affiliate البسيط إلى الإمبراطورية — كل مصدر دخل مُرتَّب حسب المرحلة والأولوية والعائد المتوقع.</p>
+
+  <div class="h3sep"><h3>🟢 فوري — يبدأ من اليوم الأول</h3></div>
+  <table class="tbl">
+    <tr><th>المصدر</th><th>الآلية</th><th>العائد المتوقع</th><th>الأولوية</th></tr>
+    <tr><td>🕌 Bedinroom Affiliate</td><td>فنادق مكة/المدينة — أعلى عمولة</td><td>8–12% لكل حجز</td><td><span class="badge badge-r">🔴 قصوى</span></td></tr>
+    <tr><td>🏨 Booking.com Affiliate</td><td>فنادق عالمية — حجم ضخم</td><td>4–6% لكل حجز</td><td><span class="badge badge-r">🔴 قصوى</span></td></tr>
+    <tr><td>✈️ Almosafer/Agoda</td><td>طيران + فنادق خليجية</td><td>3–7% لكل حجز</td><td><span class="badge badge-b">🔵 عالية</span></td></tr>
+    <tr><td>🏕️ عمولة التجارب</td><td>رحلات صحراوية، تخييم فاخر</td><td>15–30% لكل تجربة</td><td><span class="badge badge-b">🔵 عالية</span></td></tr>
+    <tr><td>🍽️ عمولة المطاعم</td><td>Foodics/Ordrat Affiliate + مطاعم سياحية</td><td>6–20% لكل إحالة</td><td><span class="badge badge-g">🟢 متوسطة</span></td></tr>
+  </table>
+
+  <div class="h3sep"><h3>🔵 متوسط المدى — بعد بناء الجمهور</h3></div>
+  <table class="tbl">
+    <tr><th>المصدر</th><th>الآلية</th><th>العائد المتوقع</th><th>المرحلة</th></tr>
+    <tr><td>🎒 Mater Kit — Silver</td><td>بيع طقم الهوية المادية</td><td>20–35$ ربح/طقم</td><td>المرحلة الثانية</td></tr>
+    <tr><td>🥇 Mater Kit — Gold</td><td>طقم متكامل للماتر المتمرس</td><td>55–80$ ربح/طقم</td><td>المرحلة الثانية</td></tr>
+    <tr><td>💎 Mater Kit — Diamond</td><td>طقم فاخر + GPS للخبير</td><td>95–165$ ربح/طقم</td><td>المرحلة الثانية</td></tr>
+    <tr><td>📢 اشتراك الوكالات المميز</td><td>ظهور مميز في دليل SafarMates</td><td>50–300$/شهر/وكالة</td><td>المرحلة الثانية</td></tr>
+    <tr><td>🤝 إحالة عملاء للوكالات</td><td>عمولة بعد 30+ إحالة ناجحة</td><td>10–20% لكل حجز</td><td>المرحلة الثانية</td></tr>
+    <tr><td>📱 SaaS Affiliate</td><td>VPN + eSIM + تأمين سفر + تطبيقات</td><td>عمولة متكررة شهرية</td><td>المرحلة الثانية</td></tr>
+  </table>
+
+  <div class="h3sep"><h3>🔴 بعيد المدى — الإمبراطورية</h3></div>
+  <div class="grid3">
+    <div class="card"><span class="card-icon">🏨</span><div class="card-title">وكالة حجز مباشرة</div><div class="card-text">باقات سفر مباشرة عبر Amadeus وHotelbeds — هامش أعلى، تحكم كامل في تجربة الماتر.</div></div>
+    <div class="card"><span class="card-icon">🎬</span><div class="card-title">إيرادات المحتوى المرئي</div><div class="card-text">YouTube AdSense + رعاية حلقات "ماتر في الطريق" + بيع حقوق البث لمنصات عربية.</div></div>
+    <div class="card"><span class="card-icon">🪙</span><div class="card-title">Mater Points → Token</div><div class="card-text">نظام نقاط داخلي أولاً → Mater Token ككريبتو حين يبلغ المجتمع حجماً حقيقياً. قيمة المجتمع تحدد قيمة التوكن.</div></div>
+    <div class="card"><span class="card-icon">🌐</span><div class="card-title">LinkedIn B2B فاخر</div><div class="card-text">استهداف مباشر للشركات الكبرى لرحلات فريق العمل وBleisure — صفقة واحدة = آلاف الدولارات.</div></div>
+    <div class="card"><span class="card-icon">❤️</span><div class="card-title">صندوق تضامن الماترز</div><div class="card-text">تبرعات طوعية من الماترز لمساعدة بعضهم. جزء من الهوية الإنسانية التي تميز SafarMates عن كل منافس.</div></div>
+    <div class="card"><span class="card-icon">🏗️</span><div class="card-title">فندق Mater</div><div class="card-text">أول فندق يحمل ختم SafarMates — مصمم للمسافر العربي المسلم من الألف إلى الياء. الحلم الكبير.</div></div>
+  </div>
+
+  <div class="blockquote">
+    <p>من يملك الزائر المهتم يملك السوق. SafarMates لا يبدأ ببيع الإعلانات — يبدأ بامتلاك الجمهور. ثم الجمهور هو الذي يجلب الإعلانات والشراكات والإيرادات.</p>
+    <cite>— المبدأ التجاري الأول لـ SafarMates</cite>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ PAYMENT INFRASTRUCTURE ══ -->
+<section id="payments" class="section">
+  <div class="eyebrow">💳 البنية المالية الكاملة</div>
+  <h1 class="section-title">استقبال المدفوعات الدولية<br>Payment Infrastructure</h1>
+  <p class="section-lead">SafarMates يستهدف 4 أسواق — كل سوق له طريقة دفع مفضلة. الهدف: لا يفقد SafarMates أي حجز بسبب محدودية خيارات الدفع.</p>
+
+  <div class="h3sep"><h3>خيارات الدفع حسب السوق</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">🇸🇦</span>
+      <div class="card-title">الخليج — الأولوية القصوى</div>
+      <div class="card-text">
+        <strong>1.</strong> Visa / Mastercard<br>
+        <strong>2.</strong> Apple Pay ← الأسرع والأكثر استخداماً<br>
+        <strong>3.</strong> Google Pay<br>
+        <strong>4.</strong> التحويل البنكي<br>
+        <strong>5.</strong> رابط دفع إلكتروني (Payment Link)<br><br>
+        <span style="color:var(--gold-deep);font-size:12px;">💡 العميل الخليجي يتوقع الدفع بلمسة واحدة من هاتفه.</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇪🇺</span>
+      <div class="card-title">أوروبا</div>
+      <div class="card-text">
+        <strong>1.</strong> Visa / Mastercard<br>
+        <strong>2.</strong> PayPal<br>
+        <strong>3.</strong> تحويل SEPA (أوروبي)<br>
+        <strong>4.</strong> Revolut<br>
+        <strong>5.</strong> Wise<br><br>
+        <span style="color:var(--gold-deep);font-size:12px;">💡 أوروبا الأكثر تعقيداً من ناحية الضرائب — ابدأ بـ PayPal وVisa.</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇺🇸</span>
+      <div class="card-title">أمريكا وكندا</div>
+      <div class="card-text">
+        <strong>1.</strong> Visa<br>
+        <strong>2.</strong> Mastercard<br>
+        <strong>3.</strong> Apple Pay<br>
+        <strong>4.</strong> Google Pay<br>
+        <strong>5.</strong> PayPal<br><br>
+        <span style="color:var(--gold-deep);font-size:12px;">💡 لا VAT موحد — لكن ضرائب ولايات معقدة. ابدأ بـ Payoneer.</span>
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇩🇿</span>
+      <div class="card-title">شمال أفريقيا</div>
+      <div class="card-text">
+        <strong>1.</strong> Visa / Mastercard<br>
+        <strong>2.</strong> التحويل البنكي المحلي<br>
+        <strong>3.</strong> المحافظ الإلكترونية المتاحة محلياً<br>
+        <strong>4.</strong> الدفع النقدي عند الوصول (مع شركاء موثوقين)<br><br>
+        <span style="color:var(--gold-deep);font-size:12px;">💡 التحدي الأكبر ليس إيجاد العميل — بل استقبال المدفوعات الدولية بسهولة.</span>
+      </div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>الحل الشامل — 10 طرق دفع تغطي 95% من العملاء</h3></div>
+  <table class="tbl">
+    <tr><th>#</th><th>وسيلة الدفع</th><th>السوق المستهدف</th><th>الأولوية</th></tr>
+    <tr><td>1</td><td>💳 Visa</td><td>عالمي</td><td><span class="badge badge-r">🔴 أساسي</span></td></tr>
+    <tr><td>2</td><td>💳 Mastercard</td><td>عالمي</td><td><span class="badge badge-r">🔴 أساسي</span></td></tr>
+    <tr><td>3</td><td>📱 Apple Pay</td><td>الخليج + أمريكا</td><td><span class="badge badge-r">🔴 أساسي</span></td></tr>
+    <tr><td>4</td><td>📱 Google Pay</td><td>الخليج + أمريكا</td><td><span class="badge badge-b">🔵 مهم</span></td></tr>
+    <tr><td>5</td><td>🔵 PayPal</td><td>أوروبا + أمريكا</td><td><span class="badge badge-b">🔵 مهم</span></td></tr>
+    <tr><td>6</td><td>🏦 تحويل بنكي دولي</td><td>الجميع</td><td><span class="badge badge-b">🔵 مهم</span></td></tr>
+    <tr><td>7</td><td>💚 Wise</td><td>أوروبا + الخليج</td><td><span class="badge badge-g">🟢 إضافي</span></td></tr>
+    <tr><td>8</td><td>🟣 Revolut</td><td>أوروبا</td><td><span class="badge badge-g">🟢 إضافي</span></td></tr>
+    <tr><td>9</td><td>🔗 رابط دفع إلكتروني</td><td>الخليج خاصة</td><td><span class="badge badge-g">🟢 إضافي</span></td></tr>
+    <tr><td>10</td><td>₿ USDT (عملة مستقرة)</td><td>خيار إضافي فقط</td><td><span class="badge badge-y">🟡 مستقبلي</span></td></tr>
+  </table>
+
+  <div class="h3sep"><h3>نموذج الحجز بالمقدّم — يرفع معدل التحويل</h3></div>
+  <div class="grid3">
+    <div class="card">
+      <span class="card-icon">📅</span>
+      <div class="card-title">المرحلة الأولى — المقدّم</div>
+      <div class="card-text">العميل يدفع <strong>10–30%</strong> من قيمة الرحلة لتثبيت الحجز. هذا يقلل التردد ويرفع معدل الإتمام بشكل كبير مقارنة بطلب الدفع الكامل مباشرة.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">✈️</span>
+      <div class="card-title">المرحلة الثانية — الباقي</div>
+      <div class="card-text">يدفع الباقي <strong>قبل الرحلة بـ 7–14 يوم</strong> أو عند الوصول حسب الاتفاق. يمنح العميل راحة نفسية ويمنح SafarMates ضماناً مالياً.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛡️</span>
+      <div class="card-title">استراتيجية البداية الآمنة</div>
+      <div class="card-text">في المرحلة الأولى: <strong>العميل يدفع مباشرة للوكالة</strong> — SafarMates يأخذ عمولته من الوكالة. أبسط قانونياً ومالياً من تجميع الأموال بنفسه.</div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>سياسة الإلغاء والاسترجاع</h3></div>
+  <table class="tbl">
+    <tr><th>وقت الإلغاء</th><th>نسبة الاسترجاع</th><th>ملاحظة</th></tr>
+    <tr><td>قبل 30 يوماً أو أكثر</td><td style="color:var(--green);font-weight:700;">100% استرجاع</td><td>استرجاع كامل بدون شروط</td></tr>
+    <tr><td>قبل 15–29 يوماً</td><td style="color:var(--gold-deep);font-weight:700;">50% استرجاع</td><td>تكاليف الحجز الجزئية مدفوعة بالفعل</td></tr>
+    <tr><td>قبل 7–14 يوماً</td><td style="color:var(--red);font-weight:700;">25% استرجاع</td><td>معظم التكاليف غير قابلة للاسترداد</td></tr>
+    <tr><td>أقل من 7 أيام</td><td style="color:var(--red);font-weight:700;">لا استرجاع</td><td>تكاليف الفندق والنقل محجوزة بالكامل</td></tr>
+  </table>
+
+  <div class="h3sep"><h3>كيف تُعاد المدفوعات — قاعدة ذهبية</h3></div>
+  <div class="hl">
+    <p>⚡ <strong>القاعدة الذهبية: أعد المال بنفس الطريقة التي استلمته بها</strong><br><br>
+    دفع بـ Visa → Refund للبطاقة نفسها (3–21 يوم عمل)<br>
+    دفع بـ PayPal → إعادة لحسابه مباشرة<br>
+    دفع بتحويل بنكي → تطلب منه بياناته وترسل تحويلاً<br>
+    دفع بـ Wise/Revolut → إعادة لنفس الحساب<br>
+    دفع بعملة رقمية → إعادة لعنوان المحفظة + سياسة واضحة مسبقاً (هل تعيد نفس العملات أم القيمة النقدية؟)</p>
+  </div>
+
+  <div class="h3sep"><h3>الضرائب — الخريطة المبسّطة</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">🇩🇿</span>
+      <div class="card-title">الجزائر — بلد التسجيل</div>
+      <div class="card-text">ضريبة على الشركات + TVA على الخدمات. SafarMates في مرحلته الأولى (Affiliate + Lead Generation) أبسط ضريبياً من وكالة سفر كاملة. تفاصيل تتطلب محاسباً جزائرياً متخصصاً.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇸🇦</span>
+      <div class="card-title">الخليج</div>
+      <div class="card-text">VAT 15% في السعودية على بعض الخدمات. عبء ضريبي أقل من أوروبا عموماً. التفاصيل تعتمد على: هل لديك شركة في الخليج؟ أين يقيم العميل؟</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇪🇺</span>
+      <div class="card-title">أوروبا — الأكثر تعقيداً</div>
+      <div class="card-text">VAT معقد يختلف من دولة لدولة. قد تحتاج تسجيلاً ضريبياً عند بلوغ حدود إيرادات معينة. ابدأ بالخليج وأمريكا قبل التوسع في أوروبا.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🇺🇸</span>
+      <div class="card-title">أمريكا</div>
+      <div class="card-text">لا VAT موحد. ضرائب فيدرالية على الدخل + ضرائب ولايات متفاوتة. نموذج Affiliate Marketing من الجزائر يُبسّط الوضع — لكن يستحق استشارة محاسب دولي.</div>
+    </div>
+  </div>
+
+  <div class="hl" style="border-color:var(--red);background:var(--red-pale);">
+    <p>⚠️ <strong>أهم قرار مالي الآن:</strong><br>
+    تحديد <strong>مكان الكيان القانوني</strong> الذي ستعمل من خلاله (الجزائر / الخليج / أوروبا) هو القرار الذي يحدد كل الالتزامات الضريبية. كل قرار آخر يُبنى عليه. لا تؤجل هذا القرار — استشر محاسباً قبل أول دولار تستقبله.</p>
+  </div>
+
+  <div class="hl-blue hl">
+    <p>💡 <strong>الحل العملي لمشكلة استقبال المدفوعات من الجزائر:</strong><br>
+    كثير من الشركات الناشئة الجزائرية تستخدم: Payoneer (حساب أمريكي/أوروبي) + PayPal Business + شريك استراتيجي خارج الجزائر حتى تتمكن من استقبال مدفوعات دولية بدون تعقيدات. هذا الحل مؤقت ريثما يكتمل الهيكل القانوني الرسمي.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CRYPTO & ADVANCED PAYMENTS ══ -->
+<section id="crypto" class="section">
+  <div class="eyebrow">₿ المدفوعات المتقدمة</div>
+  <h1 class="section-title">العملات الرقمية والفواتير<br>Advanced Payment Layer</h1>
+  <p class="section-lead">طبقة مالية إضافية تفتح SafarMates أمام جمهور عالمي لا يثق بالبنوك التقليدية — وتجعل الفواتير بمستوى Microsoft وMercedes.</p>
+
+  <div class="h3sep"><h3>العملات الرقمية — خيار إضافي لا بديل</h3></div>
+  <div class="hl" style="border-color:var(--red);background:var(--red-pale);">
+    <p>⚠️ <strong>قاعدة ذهبية:</strong> لا تجعل العملات الرقمية وسيلة الدفع الوحيدة. نسبة كبيرة من الماترز ذوي الإنفاق المرتفع يفضلون البطاقات البنكية والتحويلات. العملات الرقمية = خيار إضافي مريح فقط.</p>
+  </div>
+  <table class="tbl">
+    <tr><th>العملة/الشبكة</th><th>المميزات</th><th>الاستخدام الأمثل</th><th>الأولوية</th></tr>
+    <tr><td>💵 USDT (TRC20)</td><td>مستقرة، رسوم منخفضة جداً</td><td>المدفوعات الدولية الكبيرة</td><td><span class="badge badge-r">🔴 أساسي</span></td></tr>
+    <tr><td>💵 USDT (Polygon)</td><td>سريعة، رسوم منخفضة</td><td>مدفوعات متوسطة وصغيرة</td><td><span class="badge badge-b">🔵 مهم</span></td></tr>
+    <tr><td>₿ Bitcoin</td><td>الأشهر والأوثق</td><td>عملاء يفضلون BTC</td><td><span class="badge badge-g">🟢 إضافي</span></td></tr>
+    <tr><td>Ξ Ethereum</td><td>شبكة ضخمة</td><td>عملاء تقنيون</td><td><span class="badge badge-g">🟢 إضافي</span></td></tr>
+    <tr><td>◎ Solana</td><td>تحويلات فورية، رسوم نزر</td><td>جيل جديد من المدفوعات</td><td><span class="badge badge-y">🟡 مستقبلي</span></td></tr>
+  </table>
+
+  <div class="h3sep"><h3>بوابات دفع مشفرة مقترحة</h3></div>
+  <div class="grid3">
+    <div class="card"><span class="card-icon">💳</span><div class="card-title">NOWPayments</div><div class="card-text">تستقبل 150+ عملة رقمية وتحولها تلقائياً إلى USDT أو دولار. تدمج مع الموقع بـ API بسيط. مثالية لـ SafarMates.</div></div>
+    <div class="card"><span class="card-icon">🔗</span><div class="card-title">CoinPayments</div><div class="card-text">من أقدم وأوثق بوابات الدفع المشفر. فواتير تلقائية، روابط دفع، دعم للأعمال التجارية.</div></div>
+    <div class="card"><span class="card-icon">📲</span><div class="card-title">رابط دفع مباشر</div><div class="card-text">إنشاء رابط USDT وإرساله عبر واتساب أو تيليغرام للعميل. الأسرع والأبسط في البداية — لا تقنية مطلوبة.</div></div>
+  </div>
+
+  <div class="h3sep"><h3>نظام الفواتير — بمستوى Microsoft وMercedes</h3></div>
+  <div class="hl-blue hl">
+    <p>💡 <strong>سر الشركات الكبرى في الفواتير:</strong> ليس التصميم الفخم — بل <strong>الوضوح + الثقة + الأرقام المرجعية القوية</strong>. فاتورة بسيطة ومنظمة تجعل مشروعاً ناشئاً يبدو أكبر مما هو عليه.</p>
+  </div>
+
+  <!-- INVOICE MOCKUP -->
+  <div style="background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 4px 24px rgba(27,79,138,0.1);max-width:600px;margin:24px auto;">
+    <div style="background:var(--blue-deep);padding:24px 28px;display:flex;justify-content:space-between;align-items:center;">
+      <div>
+        <div style="font-family:'Playfair Display',serif;font-size:20px;font-weight:900;color:white;">Safar<span style="color:var(--gold);">Mates</span></div>
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-top:2px;">safarmates.com</div>
+      </div>
+      <div style="text-align:left;">
+        <div style="font-size:11px;color:var(--gold);font-weight:700;letter-spacing:2px;">INVOICE</div>
+        <div style="font-size:13px;color:white;font-weight:700;">INV-2026-000001</div>
+      </div>
+    </div>
+    <div style="padding:24px 28px;">
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-bottom:20px;">
+        <div>
+          <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:4px;">BILL TO</div>
+          <div style="font-size:13px;font-weight:700;color:var(--blue-deep);">Ahmed Al-Mater</div>
+          <div style="font-size:12px;color:var(--muted);">ahmed@email.com</div>
+          <div style="font-size:12px;color:var(--muted);">Mater ID: MAT-00145</div>
+        </div>
+        <div style="text-align:right;">
+          <div style="font-size:10px;color:var(--muted);letter-spacing:2px;margin-bottom:4px;">DATE</div>
+          <div style="font-size:13px;color:var(--blue-deep);">10 June 2026</div>
+          <div style="font-size:10px;color:var(--muted);margin-top:8px;letter-spacing:2px;">STATUS</div>
+          <div style="display:inline-block;background:var(--green-pale);color:var(--green);font-size:11px;font-weight:700;padding:3px 12px;border-radius:100px;margin-top:2px;">✓ PAID</div>
+        </div>
+      </div>
+      <div style="border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:16px 0;margin-bottom:16px;">
+        <div style="display:flex;justify-content:space-between;align-items:center;">
+          <div>
+            <div style="font-size:13px;font-weight:700;color:var(--blue-deep);">Umrah Hotel Package — Mecca</div>
+            <div style="font-size:11px;color:var(--muted);">Bedinroom via SafarMates · 5 nights · 2 persons</div>
+          </div>
+          <div style="font-size:15px;font-weight:800;color:var(--blue-deep);">$480.00</div>
+        </div>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:6px;">
+        <span style="font-size:12px;color:var(--muted);">Subtotal</span>
+        <span style="font-size:12px;color:var(--text);">$480.00</span>
+      </div>
+      <div style="display:flex;justify-content:space-between;margin-bottom:16px;">
+        <span style="font-size:12px;color:var(--muted);">SafarMates Service</span>
+        <span style="font-size:12px;color:var(--green);">Included</span>
+      </div>
+      <div style="background:var(--blue-deep);border-radius:10px;padding:12px 16px;display:flex;justify-content:space-between;align-items:center;">
+        <span style="font-size:13px;color:rgba(255,255,255,0.7);">Total Paid</span>
+        <span style="font-size:18px;font-weight:900;color:var(--gold);">$480.00</span>
+      </div>
+      <div style="margin-top:16px;padding-top:14px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;">
+        <div style="font-size:11px;color:var(--muted);">Transaction: TX-984527-SM<br>Payment: Visa •••• 4521</div>
+        <div style="font-size:11px;color:var(--muted);text-align:right;">support@safarmates.com<br>رفاق كل رحلة</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>نظام ترقيم الملفات والفواتير</h3></div>
+  <div class="hl">
+    <p><strong>القاعدة الذهبية للأرشفة:</strong> كل ملف يحمل صيغة واحدة:<br><br>
+    <code style="background:var(--cream);padding:4px 10px;border-radius:6px;font-size:13px;">YYYY-MM-DD_TYPE_NUMBER.pdf</code><br><br>
+    مثال: <code style="background:var(--cream);padding:4px 10px;border-radius:6px;font-size:13px;">2026-06-10_INVOICE_000154.pdf</code><br>
+    مثال: <code style="background:var(--cream);padding:4px 10px;border-radius:6px;font-size:13px;">2026-06-10_CONTRACT_000021.pdf</code><br><br>
+    بعد 10 سنوات ستجد أي ملف في 10 ثوانٍ.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ OPERATIONS SYSTEM ══ -->
+<section id="ops" class="section-full" style="background:var(--cream);">
+  <div class="section-inner">
+    <div class="eyebrow">🏗️ نظام التشغيل</div>
+    <h1 class="section-title">Company Operating System<br>نظام تشغيل الشركة</h1>
+    <p class="section-lead" style="border-color:var(--gold);">الشركات الكبرى لا تنجح بالفكرة فقط — بل بقدرتها على إيجاد أي معلومة في ثوانٍ بعد سنوات. SafarMates يبني هذا النظام من اليوم الأول.</p>
+
+    <div class="h3sep"><h3>🧠 هيكل المجلدات الرئيسية</h3></div>
+    <div class="grid3">
+      <div class="card"><span class="card-icon">👑</span><div class="card-title">01 — الإدارة التنفيذية</div><div class="card-text">الرؤية · الاستراتيجية · الأهداف السنوية · KPIs · التقارير الشهرية · قرارات المؤسس.</div></div>
+      <div class="card"><span class="card-icon">💰</span><div class="card-title">02 — المالية</div><div class="card-text">الإيرادات · المصاريف · الفواتير الصادرة · الضرائب · كشوف البنك · تقارير الأرباح.</div></div>
+      <div class="card"><span class="card-icon">👥</span><div class="card-title">03 — العملاء</div><div class="card-text">Leads · ماترز نشطون · VIP Diamond · أرشيف. كل ماتر له ملف: الطلبات، المدفوعات، الدعم.</div></div>
+      <div class="card"><span class="card-icon">📣</span><div class="card-title">04 — التسويق</div><div class="card-text">SEO · الإعلانات · السوشيال ميديا · البريد الإلكتروني · Analytics · أداء كل حملة.</div></div>
+      <div class="card"><span class="card-icon">⚙️</span><div class="card-title">05 — المنتجات والخدمات</div><div class="card-text">الموقع · التطبيق · Mater Kit · التجارب الفاخرة · وثائق كل خدمة.</div></div>
+      <div class="card"><span class="card-icon">⚖️</span><div class="card-title">06 — القانوني</div><div class="card-text">العقود · الشروط · السياسات · التراخيص · العلامة التجارية · وثائق WIPO.</div></div>
+    </div>
+
+    <div class="h3sep"><h3>🛠️ الأدوات المقترحة</h3></div>
+    <table class="tbl" style="background:white;">
+      <tr><th>الوظيفة</th><th>الأداة</th><th>الاستخدام في SafarMates</th></tr>
+      <tr><td>🧠 عقل الشركة</td><td><strong>Notion</strong></td><td>الاستراتيجية، المشاريع، قاعدة الماترز، الوثائق — المركز الرئيسي</td></tr>
+      <tr><td>☁️ التخزين</td><td><strong>Google Drive</strong></td><td>أرشيف الملفات، الفواتير، الصور، الوثائق القانونية</td></tr>
+      <tr><td>📧 البريد</td><td><strong>Google Workspace</strong></td><td>@safarmates.com لكل الفريق</td></tr>
+      <tr><td>👤 CRM</td><td><strong>HubSpot Free</strong></td><td>إدارة الماترز والشركاء حين يكبر الجمهور</td></tr>
+      <tr><td>📊 المحاسبة</td><td><strong>QuickBooks / Xero</strong></td><td>الفواتير التلقائية، الضرائب، التقارير المالية</td></tr>
+      <tr><td>🤖 الذكاء الاصطناعي</td><td><strong>Claude + ChatGPT</strong></td><td>Claude: وثائق + تحليل عميق / ChatGPT: محتوى سريع + تسويق</td></tr>
+    </table>
+
+    <div class="h3sep"><h3>توزيع أدوار الفريق الافتراضي</h3></div>
+    <div class="grid3">
+      <div class="card"><span class="card-icon">👨‍💼</span><div class="card-title">فارس — المؤسس</div><div class="card-text">اتخاذ القرارات · بناء العلاقات مع الوكالات · التفاوض على العمولات · فهم السوق المحلي · اختيار ما يُنشر.</div></div>
+      <div class="card"><span class="card-icon">🤖</span><div class="card-title">Claude — الاستراتيجي</div><div class="card-text">الوثائق الطويلة · تحليل الملفات الكبيرة · البنية الاستراتيجية · مراجعة وتحسين النصوص · الورقة البيضاء.</div></div>
+      <div class="card"><span class="card-icon">⚡</span><div class="card-title">ChatGPT — المنفذ السريع</div><div class="card-text">توليد أفكار المحتوى · كتابة مقالات أولية · استراتيجيات التسويق · رسائل البريد · تصميم العروض.</div></div>
+    </div>
+    <div class="hl">
+      <p>🎯 <strong>أهم أصل يبنيه SafarMates ليس المقالات — بل قاعدة بيانات المسافرين المهتمين.</strong><br>
+      عندها يصبح Claude وChatGPT موظفَين يساعدانك على التوسع بسرعة وبتكلفة منخفضة. الذكاء الاصطناعي لا يعوض شيئين: الوصول إلى العملاء والعلاقات التجارية — وهذان ملكك أنت.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CEO DASHBOARD ══ -->
+<section id="dashboard" class="section">
+  <div class="eyebrow">📊 غرفة القيادة</div>
+  <h1 class="section-title">CEO Dashboard<br>لوحة قيادة SafarMates</h1>
+  <p class="section-lead">5 دقائق كل صباح تكفي لمعرفة حالة المشروع بالكامل. 7 مؤشرات — إشارة خضراء أو صفراء أو حمراء — قرار فوري.</p>
+
+  <!-- DASHBOARD MOCKUP -->
+  <div style="background:var(--blue-deep);border-radius:20px;padding:32px;margin:28px 0;">
+    <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:24px;">
+      <div style="font-family:'Playfair Display',serif;font-size:18px;color:white;font-weight:700;">SafarMates <span style="color:var(--gold);">Command Center</span></div>
+      <div style="font-size:11px;color:rgba(255,255,255,0.3);">آخر تحديث: اليوم 06:00 صباحاً</div>
+    </div>
+    <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:12px;">
+      <div style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">الإيرادات</div>
+        <div style="font-size:20px;font-weight:800;color:white;">$2,840</div>
+        <div style="font-size:11px;color:#4ade80;margin-top:4px;">▲ +12% هذا الشهر</div>
+        <div style="margin-top:8px;font-size:18px;">🟢</div>
+      </div>
+      <div style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">الماترز الجدد</div>
+        <div style="font-size:20px;font-weight:800;color:white;">47</div>
+        <div style="font-size:11px;color:#4ade80;margin-top:4px;">▲ +8 هذا الأسبوع</div>
+        <div style="margin-top:8px;font-size:18px;">🟢</div>
+      </div>
+      <div style="background:rgba(244,168,37,0.12);border:1px solid rgba(244,168,37,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">التسويق</div>
+        <div style="font-size:20px;font-weight:800;color:white;">ROAS 2.3x</div>
+        <div style="font-size:11px;color:var(--gold);margin-top:4px;">حملة TikTok ضعيفة</div>
+        <div style="margin-top:8px;font-size:18px;">🟡</div>
+      </div>
+      <div style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">الموقع</div>
+        <div style="font-size:20px;font-weight:800;color:white;">99.8%</div>
+        <div style="font-size:11px;color:#4ade80;margin-top:4px;">Uptime — طبيعي</div>
+        <div style="margin-top:8px;font-size:18px;">🟢</div>
+      </div>
+      <div style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">المدفوعات</div>
+        <div style="font-size:20px;font-weight:800;color:white;">✓ فعّالة</div>
+        <div style="font-size:11px;color:#4ade80;margin-top:4px;">كل البوابات تعمل</div>
+        <div style="margin-top:8px;font-size:18px;">🟢</div>
+      </div>
+      <div style="background:rgba(192,57,43,0.15);border:1px solid rgba(192,57,43,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">السيولة</div>
+        <div style="font-size:20px;font-weight:800;color:white;">⚠️ منخفضة</div>
+        <div style="font-size:11px;color:#f87171;margin-top:4px;">تحتاج مراجعة فورية</div>
+        <div style="margin-top:8px;font-size:18px;">🔴</div>
+      </div>
+      <div style="background:rgba(26,122,74,0.15);border:1px solid rgba(26,122,74,0.3);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.4);letter-spacing:2px;margin-bottom:6px;">المنافسون</div>
+        <div style="font-size:20px;font-weight:800;color:white;">مستقر</div>
+        <div style="font-size:11px;color:#4ade80;margin-top:4px;">لا تغييرات جوهرية</div>
+        <div style="margin-top:8px;font-size:18px;">🟢</div>
+      </div>
+    </div>
+    <div style="margin-top:20px;background:rgba(244,168,37,0.08);border:1px solid rgba(244,168,37,0.2);border-radius:12px;padding:16px;">
+      <div style="font-size:11px;color:var(--gold);font-weight:700;margin-bottom:8px;">🤖 توصية الذكاء الاصطناعي — اليوم</div>
+      <div style="font-size:13px;color:rgba(255,255,255,0.7);">الإيرادات ارتفعت 12% · حملة TikTok تستهلك ميزانية بدون نتائج كافية → أوقفها وحوّل ميزانيتها لـ Instagram · السيولة تحتاج مراجعة عاجلة · باقي المؤشرات ممتازة.</div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>اللوحات السبع التفصيلية</h3></div>
+  <div class="grid2">
+    <div class="card"><span class="card-icon">💰</span><div class="card-title">لوحة الإيرادات</div><div class="card-text">إيرادات اليوم / الأسبوع / الشهر / السنة · متوسط قيمة الماتر · أفضل مصدر دخل · مقارنة مع الشهر السابق.</div></div>
+    <div class="card"><span class="card-icon">👥</span><div class="card-title">لوحة الماترز</div><div class="card-text">ماترز جدد · ماترز مفقودون · معدل التحويل · أكثر الشكاوى تكراراً · تقييم الرضا · توزيع الرتب.</div></div>
+    <div class="card"><span class="card-icon">📣</span><div class="card-title">لوحة التسويق</div><div class="card-text">لكل حملة: المبلغ المنفق، الزيارات، العملاء، تكلفة الاكتساب، ROAS. إذا حملة تخسر → أوقفها فوراً.</div></div>
+    <div class="card"><span class="card-icon">⚙️</span><div class="card-title">لوحة العمليات</div><div class="card-text">هل الموقع يعمل؟ هل المدفوعات تعمل؟ هل البريد يصل؟ أي عطل هنا يوقف الإيرادات بالكامل.</div></div>
+    <div class="card"><span class="card-icon">🔍</span><div class="card-title">لوحة المنافسين</div><div class="card-text">متابعة saaih.com وwejha.info وTripAdvisor: منتجات جديدة، أسعار، عروض، تقييمات العملاء عنهم.</div></div>
+    <div class="card"><span class="card-icon">⚠️</span><div class="card-title">لوحة المخاطر</div><div class="card-text">هل يوجد اعتماد على مصدر دخل واحد؟ عميل يمثل نسبة كبيرة؟ مشكلة قانونية محتملة؟ هذه اللوحة تنقذ قبل الأزمة.</div></div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ CRISIS MANAGEMENT ══ -->
+<section id="crisis" class="section-full svc-dark">
+  <div class="section-inner">
+    <div class="eyebrow">🚨 إدارة الأزمات</div>
+    <h1 class="section-title">خطة الطوارئ<br>Crisis Management Plan</h1>
+    <p class="section-lead">الشركات المحترفة لا تمنع الزلازل — تبني نظاماً يجيب على 4 أسئلة في ساعة واحدة: أين عملاؤنا؟ هل هم بخير؟ ما البديل؟ من نتصل به الآن؟</p>
+
+    <div class="h3sep"><h3>🔴 حالات الطوارئ الرئيسية</h3></div>
+    <div class="wp-2col">
+      <div class="wp-block">
+        <div class="wp-block-title">🌊 كارثة طبيعية أثناء رحلة</div>
+        <div class="wp-block-text">
+          <strong style="color:var(--gold-light);">الأولوية 1:</strong> سلامة الماتر أولاً — نظام يعرف من هو في المنطقة المتضررة وأرقام تواصلهم.<br><br>
+          <strong style="color:var(--gold-light);">الأولوية 2:</strong> مركز أزمة فوري — رسائل جماعية، قناة طوارئ، تحديثات مستمرة.<br><br>
+          <strong style="color:var(--gold-light);">الأولوية 3:</strong> التواصل مع الفنادق والطيران وشركات التأمين — هم يملكون إجراءات جاهزة.<br><br>
+          <strong style="color:var(--gold-light);">الأولوية 4:</strong> توثيق كل شيء — التوقيت، القرارات، الرسائل المرسلة. مهم قانونياً.
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">⚖️ نزاع قانوني أو مقاضاة</div>
+        <div class="wp-block-text">
+          <strong style="color:var(--gold-light);">الحماية الطبقة 1:</strong> شروط وأحكام واضحة تشمل Force Majeure وحدود المسؤولية.<br><br>
+          <strong style="color:var(--gold-light);">الحماية الطبقة 2:</strong> تأمين مناسب للنشاط التجاري ومسؤولية مهنية.<br><br>
+          <strong style="color:var(--gold-light);">الحماية الطبقة 3:</strong> توثيق كامل — موافقة العميل، الفواتير، العقود، رسائل الدعم.<br><br>
+          <strong style="color:var(--gold-light);">الحماية الطبقة 4:</strong> كيان قانوني منفصل — SafarMates LLC تحمي أصول المؤسس الشخصية.
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">💔 حالة وفاة ماتر أثناء الرحلة</div>
+        <div class="wp-block-text">
+          أحساس الحالات — تتطلب بروتوكولاً خاصاً:<br><br>
+          • التواصل مع السلطات المحلية والجهات المختصة فوراً<br>
+          • التواصل مع شركة التأمين إن وجدت<br>
+          • التواصل مع عائلة الماتر بطريقة رسمية ومحترمة<br>
+          • التعاون مع السفارة أو القنصلية<br>
+          • عدم إصدار تصريحات قبل ظهور الحقائق الكاملة
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">💻 أزمة تقنية أو اختراق</div>
+        <div class="wp-block-text">
+          • إغلاق فوري للموقع إذا كانت بيانات الماترز في خطر<br>
+          • إشعار الماترز المتضررين خلال 72 ساعة (متطلب GDPR)<br>
+          • نسخ احتياطية يومية على سحابة منفصلة<br>
+          • لا تدفع فدية — تواصل مع خبير أمن معلومات فوراً<br>
+          • سجّل كل شيء للجهات التنظيمية
+        </div>
+      </div>
+    </div>
+
+    <div class="h3sep"><h3>📋 قالب بطاقة الطوارئ الجاهزة</h3></div>
+    <div class="wp-block" style="border-color:rgba(244,168,37,0.4);">
+      <div class="wp-block-title">🆘 بطاقة الطوارئ — SafarMates Emergency Card</div>
+      <div class="wp-block-text">
+        <strong style="color:var(--gold-light);">4 أسئلة يجب الإجابة عليها في أول ساعة:</strong><br><br>
+        ① أين الماترز المتضررون الآن؟<br>
+        ② هل هم بخير — هل تم التواصل معهم؟<br>
+        ③ ما البديل المتاح (تغيير مسار، تمديد إقامة، عودة بديلة)؟<br>
+        ④ من يجب الاتصال به خلال الساعة القادمة (شركة طيران، فندق، تأمين، سفارة)؟<br><br>
+        <strong style="color:var(--gold-light);">جهات الطوارئ المحفوظة مسبقاً:</strong><br>
+        المحامي: legal@safarmates.com · شركة التأمين: [يُضاف لاحقاً] · الدعم الفني: support@safarmates.com
+      </div>
+    </div>
+
+    <div class="h3sep"><h3>🛡️ Force Majeure — صياغة الشروط</h3></div>
+    <div class="wp-block">
+      <div class="wp-block-title">📝 النص القانوني المقترح — للمراجعة مع محامٍ</div>
+      <div class="wp-block-text" style="direction:rtl;">
+        تقتصر مسؤولية SafarMates على الخدمات التي تقدمها مباشرة، ولا تتحمل مسؤولية الأضرار الناتجة عن أفعال أطراف ثالثة مستقلة كشركات الطيران والفنادق وشركات النقل والسلطات الحكومية، وذلك بالقدر الذي يسمح به القانون المعمول به.<br><br>
+        لا تتحمل SafarMates أي مسؤولية عن الأحداث الخارجة عن سيطرتها بما فيها الكوارث الطبيعية والأوبئة والحروب وإغلاق الحدود وقرارات الحكومات والإضرابات العامة وأي ظروف قاهرة أخرى (Force Majeure).<br><br>
+        <span style="color:rgba(255,255,255,0.4);font-size:11px;">⚠️ هذا النص مقترح للمراجعة — يجب اعتماده من محامٍ مرخص قبل النشر.</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ FINANCIAL ARCHIVE ══ -->
+<section id="archive" class="section">
+  <div class="eyebrow">🗂️ الأرشيف المالي</div>
+  <h1 class="section-title">نظام الأرشفة والإثبات المالي<br>Financial Record System</h1>
+  <p class="section-lead">إثبات مصدر الأموال لا يتم بالذاكرة بعد سنوات — يتم ببناء سجل مستمر منذ اليوم الأول. هذا ما تفعله الشركات التي تصمد لعقود.</p>
+
+  <div class="h3sep"><h3>هيكل الأرشيف المالي</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">📁</span>
+      <div class="card-title">هيكل المجلدات السنوية</div>
+      <div class="card-text" style="direction:ltr;font-family:monospace;font-size:12px;line-height:2;">
+        Finance/<br>
+        ├── 2026/<br>
+        │&nbsp;&nbsp;&nbsp;├── Invoices/<br>
+        │&nbsp;&nbsp;&nbsp;├── Bank_Statements/<br>
+        │&nbsp;&nbsp;&nbsp;├── Payments_Received/<br>
+        │&nbsp;&nbsp;&nbsp;├── Affiliate_Reports/<br>
+        │&nbsp;&nbsp;&nbsp;└── Tax_Documents/<br>
+        ├── 2027/<br>
+        └── ...
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">📊</span>
+      <div class="card-title">سجل المعاملات اليومي</div>
+      <div class="card-text">كل دفعة تُسجَّل فوراً بـ:<br><br>
+        • التاريخ<br>
+        • اسم العميل / الماتر<br>
+        • رقم الفاتورة (INV-XXXX)<br>
+        • المبلغ والعملة<br>
+        • وسيلة الدفع<br>
+        • رقم المعاملة (TX-XXXX)<br>
+        • الخدمة المقابلة
+      </div>
+    </div>
+  </div>
+
+  <div class="h3sep"><h3>ما تحتفظ به دائماً</h3></div>
+  <table class="tbl">
+    <tr><th>المستند</th><th>سبب الأهمية</th><th>مدة الاحتفاظ</th></tr>
+    <tr><td>📄 الفواتير الصادرة</td><td>إثبات مصدر كل دخل</td><td>10 سنوات على الأقل</td></tr>
+    <tr><td>🏦 كشوف الحسابات البنكية</td><td>ربط كل دفعة بحساب فعلي</td><td>10 سنوات على الأقل</td></tr>
+    <tr><td>📧 موافقات العملاء على الشروط</td><td>حماية قانونية في النزاعات</td><td>طوال عمر الشركة</td></tr>
+    <tr><td>📊 تقارير Affiliate</td><td>إثبات مصدر العمولات</td><td>7 سنوات على الأقل</td></tr>
+    <tr><td>📝 العقود والاتفاقيات</td><td>مرجع النزاعات والضرائب</td><td>طوال عمر الشركة</td></tr>
+    <tr><td>💬 سجلات دعم العملاء</td><td>الدفاع في حالات الاسترجاع</td><td>5 سنوات على الأقل</td></tr>
+  </table>
+
+  <div class="hl">
+    <p>⚡ <strong>القاعدة الأساسية:</strong> لا تخلط أموال SafarMates بأموالك الشخصية أبداً. حساب بنكي مخصص للشركة من اليوم الأول — حتى قبل أول دولار. هذا يجعل تتبع كل سنت أسهل ×100 ويحمي من المشاكل الضريبية والقانونية.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ SMART SAFETY COMPANION ══ -->
+<section id="safety" class="section">
+  <div class="eyebrow">🛡️ مرافق الأمان الذكي</div>
+  <h1 class="section-title">Smart Safety Companion<br>رفيقك من المطار حتى الفندق</h1>
+  <p class="section-lead">التطبيق يعرف مسار رحلة الماتر — فيرافقه بتنبيهات أمان ذكية في كل محطة. لا ينتظر أن يسأل — يبادر هو في اللحظة الصحيحة.</p>
+
+  <!-- AIRPORT MODULE -->
+  <div class="h3sep"><h3>✈️ محطة 1 — المطار</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">🛬</span>
+      <div class="card-title">لحظة الوصول — Arrival Alert</div>
+      <div class="card-text">
+        حين يفتح الماتر التطبيق في المطار — يتلقى فوراً:<br><br>
+        • 🌡️ الطقس الحالي وملابس مناسبة<br>
+        • 💱 سعر الصرف الآن + أفضل مكان للصرف<br>
+        • 🚗 أسعار التاكسي الرسمية vs غير الرسمية<br>
+        • ⚠️ تحذيرات احتيال شائعة في هذا المطار<br>
+        • 📱 رقم الطوارئ المحلي + سفارة بلده
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🚨</span>
+      <div class="card-title">بروتوكول نجاة الطائرة</div>
+      <div class="card-text">
+        قبل الإقلاع بـ 10 دقائق — إشعار تفاعلي:<br><br>
+        • موقع أقرب مخرج طوارئ لمقعده<br>
+        • وضعية الحماية (Brace Position) بالصور<br>
+        • كيف تلبس سترة النجاة في 30 ثانية<br>
+        • ماذا تفعل إذا هبطت الطائرة على الماء<br>
+        • الـ 90 ثانية الذهبية — لماذا هي قاعدة الحياة
+      </div>
+    </div>
+  </div>
+
+  <!-- HOTEL MODULE -->
+  <div class="h3sep"><h3>🏨 محطة 2 — الفندق</h3></div>
+  <div class="grid2">
+    <div class="card">
+      <span class="card-icon">🔍</span>
+      <div class="card-title">فحص الغرفة — Room Scan Protocol</div>
+      <div class="card-text">
+        حين يُسجّل الماتر الوصول للفندق — بروتوكول فحص فوري:<br><br>
+        • 📷 <strong>كاشف الكاميرات المخفية</strong> — استخدم كاميرا الهاتف في الظلام لرصد الأضواء الحمراء الصغيرة<br>
+        • 🔌 افحص: إطار الصور، كاشفات الدخان، ساعات الشحن المشبوهة، فتحات التهوية<br>
+        • 🚪 تأكد من قفل الباب بالمزلاج الداخلي + ضع حاجزاً أمام الباب ليلاً<br>
+        • 📶 لا تتصل بـ WiFi الفندق لأمور حساسة — استخدم VPN
+      </div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🛏️</span>
+      <div class="card-title">تحذير الأغطية والنظافة</div>
+      <div class="card-text">
+        تنبيه صحي عند الوصول للغرفة:<br><br>
+        • الغطاء الكبير (Duvet/Comforter) نادراً ما يُغسل بين النزلاء — استخدم الملاءة البيضاء فقط<br>
+        • الوسائد: ضع منشفة نظيفة عليها إذا شككت<br>
+        • المناطق الأعلى خطراً: ريموت كنترول، مقابض الأبواب، هاتف الغرفة<br>
+        • 🧴 ضع غطاءً على كوب الشرب — أو استخدم كوبك الخاص
+      </div>
+    </div>
+  </div>
+
+  <!-- CAMERA DETECTOR -->
+  <div class="h3sep"><h3>📷 ميزة كاشف الكاميرات المدمجة</h3></div>
+  <div class="hl">
+    <p>
+      🔴 <strong>كيف تعمل الميزة:</strong><br><br>
+      <strong>الطريقة 1 — الكاميرا في الظلام:</strong> أطفئ كل أضواء الغرفة → افتح كاميرا الهاتف → كاميرات التجسس تُصدر ضوءاً أحمر/أرجواني غير مرئي للعين لكن الكاميرا تلتقطه.<br><br>
+      <strong>الطريقة 2 — شبكة WiFi:</strong> التطبيق يفحص الأجهزة المتصلة بشبكة الفندق ويكشف الأجهزة المشبوهة.<br><br>
+      <strong>الطريقة 3 — المغناطيس:</strong> تنبيه للماتر بحمل مغناطيس صغير — الكاميرات المخفية تحتوي على معدن يجذبه.<br><br>
+      <strong>التكامل:</strong> ربط مع تطبيقات كشف الكاميرات الموجودة (Hidden Camera Detector) أو ميزة مدمجة في تطبيق SafarMates مباشرة.
+    </p>
+  </div>
+
+  <!-- ALL LOCATIONS -->
+  <div class="h3sep"><h3>🗺️ تنبيهات ذكية في كل محطة</h3></div>
+  <table class="styled-table">
+    <tr><th>المحطة</th><th>التنبيه التلقائي</th><th>التوقيت</th></tr>
+    <tr><td>✈️ قبل الإقلاع</td><td>بروتوكول نجاة الطائرة + موقع المخارج</td><td>10 دقائق قبل الإقلاع</td></tr>
+    <tr><td>🛬 وصول المطار</td><td>الطقس + الصرف + الاحتيال + الطوارئ</td><td>لحظة فتح التطبيق</td></tr>
+    <tr><td>🚗 في التاكسي</td><td>تأكيد المسار + تحذير إذا انحرف السائق</td><td>بعد 5 دقائق من التنقل</td></tr>
+    <tr><td>🏨 وصول الفندق</td><td>بروتوكول فحص الغرفة + كاشف الكاميرات</td><td>عند تسجيل الوصول</td></tr>
+    <tr><td>🌙 قبل النوم</td><td>تأكيد قفل الباب + تعطيل WiFi الفندق</td><td>22:00 توقيت محلي</td></tr>
+    <tr><td>🍽️ مطعم جديد</td><td>تحقق حلال + تقييم النظافة + تحذيرات محلية</td><td>عند فتح التطبيق قرب مطعم</td></tr>
+    <tr><td>🏖️ شاطئ/طبيعة</td><td>تحذير غرق + علامات الخطر + أقرب نقطة إنقاذ</td><td>عند الوصول للموقع</td></tr>
+    <tr><td>🕌 أماكن مقدسة</td><td>آداب الزيارة + الملابس المناسبة + الممنوعات</td><td>500 متر قبل الوصول</td></tr>
+    <tr><td>✈️ يوم المغادرة</td><td>تذكير checkout + وقت التوجه للمطار + الطقس</td><td>الصباح الباكر</td></tr>
+  </table>
+
+  <!-- EXTRA SAFETY -->
+  <div class="h3sep"><h3>🆘 ميزات أمان إضافية</h3></div>
+  <div class="grid3">
+    <div class="card">
+      <span class="card-icon">🗺️</span>
+      <div class="card-title">خريطة المخاطر الحية</div>
+      <div class="card-text">خريطة تفاعلية تُظهر مناطق الخطر المرتفع في كل مدينة — محدّثة من تقارير الماترز + مصادر أمنية رسمية.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">💊</span>
+      <div class="card-title">مرشد الطوارئ الطبية</div>
+      <div class="card-text">أقرب مستشفى + أقرب صيدلية + ترجمة أعراض بأي لغة للطبيب + أرقام إسعاف المدينة فوراً.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">☁️</span>
+      <div class="card-title">نسخ احتياطي سحابي</div>
+      <div class="card-text">إذا سُرق الهاتف أو ضاع — كل بيانات الماتر محفوظة في السحابة. استعادة فورية من أي جهاز.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🌊</span>
+      <div class="card-title">تنبيه خطر الغرق</div>
+      <div class="card-text">تعرّف على علامات تحذير الغرق في الشواطئ + تعليمات الإنقاذ الذاتي + إرسال موقعك لجهة الطوارئ.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">🔒</span>
+      <div class="card-title">VPN للسفر</div>
+      <div class="card-text">تذكير تلقائي بتفعيل VPN عند الاتصال بـ WiFi عام أو شبكة الفندق — حماية البيانات الشخصية والمالية.</div>
+    </div>
+    <div class="card">
+      <span class="card-icon">📋</span>
+      <div class="card-title">قوانين البلد المحلية</div>
+      <div class="card-text">ما هو مسموح وما هو ممنوع في كل بلد — القوانين التي لا يعرفها السياح وقد تودي بهم للسجن.</div>
+    </div>
+  </div>
+
+  <div class="blockquote">
+    <p>SafarMates لا يرسل الماتر وحده — يرافقه من لحظة حزم الحقيبة حتى لحظة العودة. الأمان ليس قسماً في التطبيق — هو روح المنصة كلها.</p>
+    <cite>— مبدأ تصميم Smart Safety Companion</cite>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ AI COMMAND CENTER ══ -->
+<section id="aicommand" class="section-full" style="background:var(--blue-deep);">
+  <div class="section-inner">
+    <div class="eyebrow" style="background:rgba(244,168,37,0.12);color:var(--gold);border-color:rgba(244,168,37,0.25);">🤖 لوحة القيادة الذكية</div>
+    <h1 class="section-title" style="color:white;">AI Command Center<br>الـ 6 Assistants في لوحة واحدة</h1>
+    <p class="section-lead" style="color:rgba(255,255,255,0.55);border-color:var(--gold);">بدل فتح Claude وكتابة السياق في كل مرة — لوحة قيادة تعرض الـ 6 Assistants كأيقونات. ضغطة واحدة → محادثة مباشرة مع السياق الكامل.</p>
+
+    <!-- DASHBOARD MOCKUP -->
+    <div style="background:rgba(255,255,255,0.04);border:1px solid rgba(255,255,255,0.08);border-radius:20px;padding:32px;margin:28px 0;">
+
+      <!-- TOP STATUS -->
+      <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:28px;flex-wrap:wrap;gap:12px;">
+        <div style="font-family:'Playfair Display',serif;font-size:16px;color:white;">SafarMates <span style="color:var(--gold);">AI Command</span></div>
+        <div style="display:flex;gap:8px;">
+          <span style="background:rgba(26,122,74,0.2);color:#4ade80;font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid rgba(26,122,74,0.3);">● 6 Assistants نشطون</span>
+          <span style="background:rgba(244,168,37,0.15);color:var(--gold);font-size:10px;padding:4px 12px;border-radius:100px;border:1px solid rgba(244,168,37,0.25);">Claude Pro ✓</span>
+        </div>
+      </div>
+
+      <!-- ASSISTANT ICONS GRID -->
+      <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-bottom:28px;">
+
+        <!-- Strategic -->
+        <div style="background:rgba(27,79,138,0.3);border:1px solid rgba(27,79,138,0.4);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(27,79,138,0.5)'" onmouseout="this.style.background='rgba(27,79,138,0.3)'">
+          <div style="font-size:32px;margin-bottom:8px;">🎯</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Strategic Advisor</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">استراتيجية المشروع</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+        <!-- Content -->
+        <div style="background:rgba(26,122,74,0.2);border:1px solid rgba(26,122,74,0.3);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(26,122,74,0.35)'" onmouseout="this.style.background='rgba(26,122,74,0.2)'">
+          <div style="font-size:32px;margin-bottom:8px;">📝</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Content Assistant</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">مقالات + SEO</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+        <!-- Series -->
+        <div style="background:rgba(107,33,168,0.25);border:1px solid rgba(107,33,168,0.35);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(107,33,168,0.4)'" onmouseout="this.style.background='rgba(107,33,168,0.25)'">
+          <div style="font-size:32px;margin-bottom:8px;">🎬</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Series Intelligence</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">سيناريو المسلسل</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+        <!-- Technical -->
+        <div style="background:rgba(194,65,12,0.2);border:1px solid rgba(194,65,12,0.3);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(194,65,12,0.35)'" onmouseout="this.style.background='rgba(194,65,12,0.2)'">
+          <div style="font-size:32px;margin-bottom:8px;">⚙️</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Technical Guide</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">WordPress + Hosting</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+        <!-- Critic -->
+        <div style="background:rgba(192,57,43,0.2);border:1px solid rgba(192,57,43,0.3);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(192,57,43,0.35)'" onmouseout="this.style.background='rgba(192,57,43,0.2)'">
+          <div style="font-size:32px;margin-bottom:8px;">😤</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Customer Critic</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">ناقد عربي + محلل</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+        <!-- Future Vision -->
+        <div style="background:rgba(15,118,110,0.2);border:1px solid rgba(15,118,110,0.3);border-radius:14px;padding:20px;text-align:center;cursor:pointer;transition:all 0.3s;" onmouseover="this.style.background='rgba(15,118,110,0.35)'" onmouseout="this.style.background='rgba(15,118,110,0.2)'">
+          <div style="font-size:32px;margin-bottom:8px;">🔮</div>
+          <div style="font-size:12px;font-weight:700;color:white;margin-bottom:4px;">Future Vision</div>
+          <div style="font-size:10px;color:rgba(255,255,255,0.4);">أفكار بعيدة المدى</div>
+          <div style="margin-top:10px;background:rgba(244,168,37,0.15);color:var(--gold);font-size:9px;padding:3px 10px;border-radius:100px;">فتح المحادثة</div>
+        </div>
+
+      </div>
+
+      <!-- QUICK COMMAND BAR -->
+      <div style="background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.08);border-radius:12px;padding:16px;">
+        <div style="font-size:10px;color:rgba(255,255,255,0.3);letter-spacing:2px;margin-bottom:10px;">⚡ أوامر سريعة جاهزة</div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;">
+          <span style="background:rgba(26,122,74,0.2);color:#4ade80;font-size:11px;padding:5px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(26,122,74,0.2);">📝 المقالة X تحويلها ضعيف — حلّلها</span>
+          <span style="background:rgba(27,79,138,0.3);color:#93c5fd;font-size:11px;padding:5px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(27,79,138,0.3);">🎯 اقترح فكرة محتوى جديدة</span>
+          <span style="background:rgba(107,33,168,0.25);color:#c4b5fd;font-size:11px;padding:5px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(107,33,168,0.2);">🎬 اكتب حلقة جديدة</span>
+          <span style="background:rgba(194,65,12,0.2);color:#fb923c;font-size:11px;padding:5px 12px;border-radius:8px;cursor:pointer;border:1px solid rgba(194,65,12,0.2);">⚙️ مساعدة تقنية</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- HOW IT WORKS -->
+    <div class="h3sep" style="margin-top:40px;"><h3 style="color:rgba(255,255,255,0.8);">كيف يعمل الربط بـ Claude</h3></div>
+
+    <div class="wp-2col">
+      <div class="wp-block">
+        <div class="wp-block-title">📊 سيناريو — مقالة ضعيفة التحويل</div>
+        <div class="wp-block-text">
+          ترى في Dashboard أن مقالة "أفضل فنادق مكة" تحويلها 0.8% فقط ←<br><br>
+          تضغط أيقونة <strong style="color:var(--gold-light);">📝 Content Assistant</strong> ←<br><br>
+          تكتب: <em>"هذه المقالة تحويلها ضعيف — ادرسها وعدّل الـ CTA وأضف كلمات شراء"</em> ←<br><br>
+          الـ Assistant يعرف السياق كاملاً ويعطيك تعديلات جاهزة للنسخ.
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">🎬 سيناريو — فكرة حلقة جديدة</div>
+        <div class="wp-block-text">
+          ماتر Gold أرسل تجربة مثيرة من اليابان ←<br><br>
+          تضغط أيقونة <strong style="color:var(--gold-light);">🎬 Series Intelligence</strong> ←<br><br>
+          تكتب: <em>"اكتب حلقة مبنية على هذه التجربة الحقيقية"</em> ←<br><br>
+          يكتب الحلقة الكاملة بالهيكل المعتمد + توجيهات Kling AI.
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">⚙️ سيناريو — مشكلة تقنية</div>
+        <div class="wp-block-text">
+          الموقع يُظهر خطأ 404 في صفحة /umrah ←<br><br>
+          تلتقط Screenshot ←<br><br>
+          تضغط أيقونة <strong style="color:var(--gold-light);">⚙️ Technical Guide</strong> ←<br><br>
+          ترسل الصورة فيشخّص المشكلة ويعطيك الحل في خطوتين.
+        </div>
+      </div>
+      <div class="wp-block">
+        <div class="wp-block-title">😤 سيناريو — اختبار محتوى جديد</div>
+        <div class="wp-block-text">
+          كتبت مقالاً جديداً عن الصحراء الجزائرية ←<br><br>
+          تضغط أيقونة <strong style="color:var(--gold-light);">😤 Customer Critic</strong> ←<br><br>
+          تلصق المقالة: <em>"انتقد هذا المقال كماتر عربي غاضب"</em> ←<br><br>
+          يكشف كل نقاط الضعف قبل النشر.
+        </div>
+      </div>
+    </div>
+
+    <div style="background:rgba(244,168,37,0.08);border:1px solid rgba(244,168,37,0.2);border-radius:14px;padding:24px;margin-top:24px;">
+      <p style="font-size:14px;line-height:1.9;color:rgba(255,255,255,0.75);">
+        💡 <strong style="color:var(--gold);">ملاحظة التطوير المستقبلي:</strong><br>
+        هذه اللوحة موثّقة الآن كمرجع بصري — حين يصل اللابتوب نبنيها كـ React Component حقيقية باستخدام Cursor AI + Claude API مباشرة. كل أيقونة تفتح نافذة محادثة مع الـ System Prompt الصحيح محمّلاً مسبقاً.
+      </p>
+    </div>
+
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- ══ FOUNDER & SIGNATURES ══ -->
+<section id="signature" class="section">
+  <div class="eyebrow">✍️ المؤسس والتوقيع</div>
+  <h1 class="section-title">فارس — المؤسس والرئيس التنفيذي<br>Founder & CEO</h1>
+  <p class="section-lead">التوقيع الرسمي لـ SafarMates بأربع لغات — للمراسلات، العروض، الشراكات، وكل تواصل رسمي يمثل العلامة التجارية.</p>
+
+  <!-- FOUNDER CARD -->
+  <div style="background:var(--blue-deep);border-radius:20px;padding:40px;margin-bottom:40px;display:grid;grid-template-columns:auto 1fr;gap:32px;align-items:center;">
+    <div style="width:90px;height:90px;border-radius:50%;background:linear-gradient(135deg,var(--gold),var(--gold-deep));display:flex;align-items:center;justify-content:center;font-size:36px;font-weight:900;color:var(--blue-deep);font-family:'Playfair Display',serif;flex-shrink:0;">F</div>
+    <div>
+      <div style="font-family:'Playfair Display',serif;font-size:26px;font-weight:900;color:white;margin-bottom:4px;">فارس</div>
+      <div style="font-size:13px;color:var(--gold);font-weight:700;letter-spacing:2px;margin-bottom:16px;">FOUNDER & CEO — SafarMates LLC</div>
+      <div style="display:flex;flex-wrap:wrap;gap:12px;">
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);padding:5px 14px;border-radius:100px;font-size:12px;">📧 fares@safarmates.com</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);padding:5px 14px;border-radius:100px;font-size:12px;">🇺🇸 +1 (XXX) XXX-XXXX</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);padding:5px 14px;border-radius:100px;font-size:12px;">🇸🇦 +966 XX XXX XXXX</span>
+        <span style="background:rgba(255,255,255,0.08);color:rgba(255,255,255,0.7);padding:5px 14px;border-radius:100px;font-size:12px;">🌐 safarmates.com</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- SIGNATURE GRID -->
+  <div class="h3sep"><h3>التوقيعات الرسمية الأربعة</h3></div>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;">
+
+    <!-- AR -->
+    <div style="background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(27,79,138,0.07);">
+      <div style="background:var(--blue);padding:10px 20px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🇩🇿</span>
+        <span style="color:white;font-size:12px;font-weight:700;letter-spacing:2px;">العربية — AR</span>
+      </div>
+      <div style="padding:24px;direction:rtl;">
+        <div style="font-family:'Amiri',serif;font-size:18px;font-weight:700;color:var(--blue-deep);margin-bottom:4px;">فارس</div>
+        <div style="font-size:13px;color:var(--gold-deep);font-weight:700;margin-bottom:12px;">المؤسس والرئيس التنفيذي — SafarMates</div>
+        <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:2;">
+          📧 fares@safarmates.com<br>
+          🇺🇸 +1 (XXX) XXX-XXXX &nbsp;|&nbsp; 🇸🇦 +966 XX XXX XXXX<br>
+          🌐 safarmates.com<br>
+          📍 الجزائر — العالم
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-family:'Amiri',serif;font-size:13px;color:var(--blue);font-style:italic;">"رفاق كل رحلة"</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);">@SafarMates على جميع المنصات</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- EN -->
+    <div style="background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(27,79,138,0.07);">
+      <div style="background:var(--blue-mid);padding:10px 20px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🇬🇧</span>
+        <span style="color:white;font-size:12px;font-weight:700;letter-spacing:2px;">ENGLISH — EN</span>
+      </div>
+      <div style="padding:24px;direction:ltr;">
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--blue-deep);margin-bottom:4px;">Fares</div>
+        <div style="font-size:13px;color:var(--gold-deep);font-weight:700;margin-bottom:12px;">Founder & CEO — SafarMates LLC</div>
+        <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:2;">
+          📧 fares@safarmates.com<br>
+          🇺🇸 +1 (XXX) XXX-XXXX &nbsp;|&nbsp; 🇸🇦 +966 XX XXX XXXX<br>
+          🌐 safarmates.com<br>
+          📍 Algeria — Worldwide
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-style:italic;font-size:13px;color:var(--blue);">"Your Journey, Our Expertise"</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);">@SafarMates on all platforms</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- FR -->
+    <div style="background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(27,79,138,0.07);">
+      <div style="background:#002395;padding:10px 20px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🇫🇷</span>
+        <span style="color:white;font-size:12px;font-weight:700;letter-spacing:2px;">FRANÇAIS — FR</span>
+      </div>
+      <div style="padding:24px;direction:ltr;">
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--blue-deep);margin-bottom:4px;">Fares</div>
+        <div style="font-size:13px;color:var(--gold-deep);font-weight:700;margin-bottom:4px;">Fondateur & Directeur Général — SafarMates LLC</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;font-style:italic;">رفيقك في كل رحلة | Votre compagnon de voyage arabe</div>
+        <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:2;">
+          📧 fares@safarmates.com<br>
+          🇺🇸 +1 (XXX) XXX-XXXX &nbsp;|&nbsp; 🇸🇦 +966 XX XXX XXXX<br>
+          🌐 safarmates.com<br>
+          📍 Algérie — International
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-style:italic;font-size:13px;color:var(--blue);">"Votre voyage, notre expertise"</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);">@SafarMates sur toutes les plateformes</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- ES -->
+    <div style="background:white;border:1px solid var(--border);border-radius:16px;overflow:hidden;box-shadow:0 2px 16px rgba(27,79,138,0.07);">
+      <div style="background:#c60b1e;padding:10px 20px;display:flex;align-items:center;gap:8px;">
+        <span style="font-size:16px;">🇪🇸</span>
+        <span style="color:white;font-size:12px;font-weight:700;letter-spacing:2px;">ESPAÑOL — ES</span>
+      </div>
+      <div style="padding:24px;direction:ltr;">
+        <div style="font-family:'Playfair Display',serif;font-size:18px;font-weight:700;color:var(--blue-deep);margin-bottom:4px;">Fares</div>
+        <div style="font-size:13px;color:var(--gold-deep);font-weight:700;margin-bottom:4px;">Fundador & Director Ejecutivo — SafarMates LLC</div>
+        <div style="font-size:11px;color:var(--muted);margin-bottom:12px;font-style:italic;">رفيقك في كل رحلة | Tu compañero árabe de viaje</div>
+        <div style="height:1px;background:var(--border);margin-bottom:12px;"></div>
+        <div style="font-size:12px;color:var(--muted);line-height:2;">
+          📧 fares@safarmates.com<br>
+          🇺🇸 +1 (XXX) XXX-XXXX &nbsp;|&nbsp; 🇸🇦 +966 XX XXX XXXX<br>
+          🌐 safarmates.com<br>
+          📍 Argelia — Mundial
+        </div>
+        <div style="margin-top:14px;padding-top:12px;border-top:1px solid var(--border);font-style:italic;font-size:13px;color:var(--blue);">"Tu viaje, nuestra experiencia"</div>
+        <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap;">
+          <span style="font-size:11px;color:var(--muted);">@SafarMates en todas las plataformas</span>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- end signature grid -->
+
+  <!-- STAMP -->
+  <div class="h3sep"><h3>ختم الشركة الرسمي</h3></div>
+  <div style="display:flex;gap:24px;align-items:flex-start;flex-wrap:wrap;">
+
+    <!-- STAMP VISUAL -->
+    <div style="width:160px;height:160px;border-radius:50%;border:4px solid var(--blue);display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;flex-shrink:0;position:relative;background:white;box-shadow:0 4px 20px rgba(27,79,138,0.15);">
+      <div style="position:absolute;inset:6px;border-radius:50%;border:1px dashed rgba(27,79,138,0.3);"></div>
+      <div style="font-family:'Playfair Display',serif;font-size:15px;font-weight:900;color:var(--blue-deep);letter-spacing:-0.5px;position:relative;z-index:1;">SafarMates</div>
+      <div style="font-family:'Amiri',serif;font-size:11px;color:var(--gold-deep);margin:3px 0;position:relative;z-index:1;">رفاق كل رحلة</div>
+      <div style="width:30px;height:1px;background:var(--gold);margin:4px auto;"></div>
+      <div style="font-size:9px;color:var(--muted);letter-spacing:1.5px;position:relative;z-index:1;">LLC · ALGERIA</div>
+      <div style="font-size:9px;color:var(--muted);position:relative;z-index:1;">EST. 2026</div>
+    </div>
+
+    <!-- STAMP NOTES -->
+    <div style="flex:1;min-width:240px;">
+      <div class="hl">
+        <p>
+          <strong>📌 ملاحظات الختم:</strong><br><br>
+          • الختم الحالي نموذج مرجعي — يُرسَل للمصمم لإنتاج ختم احترافي بملف SVG وPNG عالي الدقة.<br><br>
+          • يُستخدم على: المراسلات الرسمية · عروض الشراكة · عقود Affiliate · وثائق التسجيل · مواد الإعلام.<br><br>
+          • النسختان: ختم ملوّن للملفات الرقمية + ختم أزرق داكن للطباعة الرسمية.
+        </p>
+      </div>
+    </div>
+  </div>
+
+  <!-- USAGE GUIDE -->
+  <div class="h3sep"><h3>متى تستخدم كل توقيع</h3></div>
+  <table class="tbl">
+    <tr><th>السياق</th><th>التوقيع المناسب</th><th>ملاحظة</th></tr>
+    <tr><td>مراسلة شركاء Affiliate عرب</td><td>🇩🇿 العربي</td><td>Bedinroom, Almosafer, وكالات خليجية</td></tr>
+    <tr><td>مراسلة Booking.com وAgoda وTrip.com</td><td>🇬🇧 الإنجليزي</td><td>كل الشركاء الدوليين</td></tr>
+    <tr><td>مراسلة شركاء في فرنسا وشمال أفريقيا</td><td>🇫🇷 الفرنسي + عربي</td><td>العرب المقيمون في أوروبا الفرانكوفونية</td></tr>
+    <tr><td>مراسلة شركاء في إسبانيا وأمريكا اللاتينية</td><td>🇪🇸 الإسباني + عربي</td><td>سوق ناشئ للسياحة العربية</td></tr>
+    <tr><td>عروض الاستثمار والشراكات الكبرى</td><td>🇬🇧 الإنجليزي + ختم</td><td>مع إضافة ختم الشركة</td></tr>
+    <tr><td>منصات التواصل الاجتماعي</td><td>حسب المنصة والجمهور</td><td>عربي للمنصات العربية، إنجليزي للدولية</td></tr>
+  </table>
+
+  <div class="hl">
+    <p>⚠️ <strong>تذكير:</strong> حين تحصل على رقمك الأمريكي (Google Voice) ورقمك السعودي (Airalo eSIM) — أرسلهما وأحدّث التوقيعات فوراً في الوثيقة. الفراغات XXX مؤقتة حتى ذلك الحين.</p>
+  </div>
+
+</section>
+
+<!-- UPDATE FOOTER -->
+
+  <div class="footer-logo">Safar<span>Mates</span></div>
+  <p><strong>الوثيقة الرئيسية الشاملة — الإصدار الرابع</strong></p>
+  <p>الهوية · Affiliate · الخدمات · التجارب الفاخرة · Mater Kit · ميزات التطبيق · طرق الربح · المؤسس والتوقيع · القانوني · الميثاق · الورقة البيضاء</p>
+  <p>جميع الحقوق محفوظة © 2026 SafarMates LLC · وثيقة سرية داخلية للمؤسسين</p>
+</footer>
+
+</div><!-- end .main -->
+
+<script>
+const sidebar = document.getElementById('sidebar');
+const hamburger = document.getElementById('hamburger');
+const overlay = document.getElementById('overlay');
+hamburger.addEventListener('click', () => {
+  sidebar.classList.toggle('open');
+  overlay.classList.toggle('show');
+});
+overlay.addEventListener('click', () => {
+  sidebar.classList.remove('open');
+  overlay.classList.remove('show');
+});
+// Smooth scroll + active link
+document.querySelectorAll('a[href^="#"]').forEach(a => {
+  a.addEventListener('click', e => {
+    e.preventDefault();
+    const t = document.querySelector(a.getAttribute('href'));
+    if(t) { t.scrollIntoView({behavior:'smooth',block:'start'}); sidebar.classList.remove('open'); overlay.classList.remove('show'); }
+  });
+});
+const allSections = document.querySelectorAll('[id]');
+const sideLinks = document.querySelectorAll('.sidebar-link');
+window.addEventListener('scroll', () => {
+  let cur = '';
+  allSections.forEach(s => { if(window.scrollY >= s.offsetTop - 120) cur = s.id; });
+  sideLinks.forEach(l => { l.classList.remove('active'); if(l.getAttribute('href') === '#'+cur) l.classList.add('active'); });
+}, {passive:true});
+</script>
+</body>
+</html>
+<!-- SIGNATURES INJECTION: before </body> -->
